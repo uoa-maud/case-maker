@@ -6,7 +6,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blankCase, normaliseCase, setReflexPattern } from '../../js/model.js';
+import { blankCase, normaliseCase, setReflexPattern, setOverride, speechCurvePeaksBelow90 } from '../../js/model.js';
 import { buildAll } from '../../js/encoders/index.js';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -77,7 +77,106 @@ function case01() {
   return c;
 }
 
-const CASES = [case01];
+// ─── Case 2 – "Nowhere to Hide" ───────────────────────────────────────────
+function case02() {
+  const c = base('c1a00002-0c1d-4e2b-9a01-000000000002', 'case-ptf02', 'PTF02 Nowhere to hide');
+  c.meta.notes = [
+    'Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dilemma/overmasking/audiometer limits, secondary (AC) masking.',
+    'Bilateral conductive loss (ABG about 45-50 dB). Starts on supra-aural headphones (IA 40): a true dilemma at most frequencies.',
+    'Variant: switch to inserts (IA 50-60) and plateaus become reachable at some frequencies with 5 dB steps.',
+    'Expected: recognise the bilateral conductive pattern early and plan; do BC both ears; check secondary AC masking; record limits correctly;',
+    'no high-level ARTs with flat tymps; URGENT ENT referral - chronic smelly discharge, perforation and dizziness when water gets in the right ear (cholesteatoma/fistula concern).',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Tevita Fifita', age: '61', occupation: 'Retired bus driver', pronoun: 'he/him',
+    medicalKnowledge: 'none', personality: 'relaxed', chattiness: 3,
+    additionalNotes: 'Easy-going; plays down the ear problems ("they have always been like that"). Gives the important details only when asked directly.',
+  });
+  c.history.meta = { category: ['Conductive/Otitis media'], difficulty: 'advanced', clinicianNotes: 'Fictional. PTF 2026 case 2. Bilateral conductive; right perforation with chronic discharge.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'Both ears have been bad for years. My wife says the TV is too loud. The right one leaks sometimes.';
+  hx.previousHearingTest = { had: true, details: 'A hearing test about 15 years ago at the hospital ENT clinic. [ASK: what were you told] Told both ears had "a blockage behind the eardrum" and that surgery was an option; he did not follow up.' };
+  hx.hearing = { betterEar: 'left', decline: 'gradual', declineDetails: 'Both ears gradually worse over many years; left slightly better.' };
+  hx.hearingAids = { current: false, details: '' };
+  hx.tinnitus = { present: false, location: '', details: '' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'vertigo', details: '[ASK: dizziness] No dizziness in daily life. [ASK: anything that brings it on] Brief spinning when water gets into the right ear when swimming - it settles in a minute.' };
+  hx.earHealth = { experiences: ['auralDrainage', 'earInfections'], details: 'Ear infections all through childhood. [ASK: discharge] The right ear leaks on and off, sometimes smelly; last time about a month ago. [ASK: pain] No pain. Swims weekly at the pools.' };
+  hx.ent = { seen: true, history: ['surgery'], details: '[ASK: ear operations] Grommets three times as a child. Saw ENT 15 years ago; offered surgery but did not go back.' };
+  hx.generalHealth.majorIllnesses = 'Type 2 diabetes, on tablets.';
+  hx.generalHealth.medications = 'Metformin.';
+  hx.noiseHistory = { type: ['none'], details: 'No noisy work; buses were "not that loud".' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = 'Would like to hear the TV and grandchildren better.';
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.description = 'Adult with long-standing bilateral hearing loss and an intermittently discharging right ear.';
+  c.otoscopy.findings = 'Right: central perforation of the pars tensa with moist mucosa; no active discharge today. Left: dull, retracted TM with tympanosclerosis. Otoscopy case to be linked.';
+  c.meta.include.otoscopy = false;
+  setAud(c, 'right',
+    { 250: 60, 500: 60, 1000: 55, 2000: 55, 3000: 60, 4000: 60, 6000: 65, 8000: 65 },
+    { 500: 10, 1000: 10, 2000: 15, 4000: 20 });
+  setAud(c, 'left',
+    { 250: 55, 500: 55, 1000: 55, 2000: 50, 3000: 55, 4000: 60, 6000: 60, 8000: 65 },
+    { 500: 5, 1000: 10, 2000: 10, 4000: 15 });
+  // Immittance: right perforation (flat, large ECV); left flat with normal ECV.
+  setOverride(c, 'immittance', 'ears.right.tympType', 'B');
+  setOverride(c, 'immittance', 'ears.right.peakAdmittance', 0.1);
+  setOverride(c, 'immittance', 'ears.right.TPP', 0);
+  setOverride(c, 'immittance', 'ears.right.gradient', 0);
+  setOverride(c, 'immittance', 'ears.right.ECV', 3.2);
+  setOverride(c, 'immittance', 'ears.left.tympType', 'B');
+  setOverride(c, 'immittance', 'ears.left.peakAdmittance', 0.1);
+  setOverride(c, 'immittance', 'ears.left.TPP', 0);
+  setOverride(c, 'immittance', 'ears.left.gradient', 0);
+  setOverride(c, 'immittance', 'ears.left.ECV', 0.9);
+  return c;
+}
+
+// ─── Case 5 – "One Side Quiet" ────────────────────────────────────────────
+function case05() {
+  const c = base('c1a00005-0c1d-4e2b-9a01-000000000005', 'case-ptf05', 'PTF05 One side quiet');
+  c.meta.notes = [
+    'Targets: speech masking using MASKED BC of the non-test ear; finding PImax and rollover; acoustic reflex patterns; asymmetry referral; counselling without alarm.',
+    'Right asymmetric SNHL with disproportionately poor word recognition (PImax 56%, rollover to 36% at 90 dB HL) and absent reflexes with right-ear stimulation (retrocochlear pattern).',
+    'Expected: mask the left ear for right speech; go louder to find PImax and notice rollover; recognise that right-stimulus reflexes are absent (right ipsi and probe-left contra);',
+    'refer to ENT for investigation (MRI) under the asymmetry criteria. Counselling: the patient asks "Is it a tumour? My friend had a brain tumour." - give a clear, honest headline without alarm or false reassurance; avoid phrases like "missing nerves".',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Mei Chen', age: '54', occupation: 'Accountant', pronoun: 'she/her',
+    medicalKnowledge: 'basic', personality: 'anxious', chattiness: 3,
+    additionalNotes: 'Precise and organised. During results she asks: "Is it a tumour? My friend had a brain tumour." She wants a straight answer.',
+  });
+  c.history.meta = { category: ['Undifferentiated'], difficulty: 'advanced', clinicianNotes: 'Fictional. PTF 2026 case 5. Right asymmetric SNHL with retrocochlear signs.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'My right ear has gradually gone over the last year or so. I use the phone on my left now.';
+  hx.previousHearingTest = { had: false, details: 'No previous hearing tests.' };
+  hx.hearing = { betterEar: 'left', decline: 'gradual', declineDetails: 'Right ear gradually worse over about 18 months. [ASK: clarity] Voices on the right sound muffled and "garbled", not just quiet.' };
+  hx.tinnitus = { present: true, location: 'right', details: 'Constant roaring in the right ear for about a year. Not pulsing. [ASK: how much it bothers you] Noticeable at night.' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'imbalance', details: '[ASK: dizziness or balance] Not dizzy, but a bit unsteady walking in the dark recently. No spinning.' };
+  hx.earHealth = { experiences: ['noConcerns'], details: 'No ear infections, pain or discharge.' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'None.';
+  hx.generalHealth.medications = 'None.';
+  hx.noiseHistory = { type: ['none'], details: 'Office work; no noisy hobbies; no firearms.' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = '[ASK: worries] A friend had a brain tumour, so she is worried.';
+  setAud(c, 'right',
+    { 250: 25, 500: 30, 1000: 35, 2000: 45, 3000: 50, 4000: 55, 6000: 60, 8000: 60 },
+    { 500: 30, 1000: 35, 2000: 45, 4000: 55 });
+  setAud(c, 'left',
+    { 250: 10, 500: 10, 1000: 10, 2000: 15, 3000: 15, 4000: 20, 6000: 20, 8000: 25 },
+    { 500: 10, 1000: 10, 2000: 15, 4000: 20 });
+  // Retrocochlear: reflexes absent whenever the RIGHT ear is stimulated.
+  setReflexPattern(c, 'right', 'retro-absent');
+  // Speech: poor for the degree of loss, with rollover at 90 dB HL.
+  setOverride(c, 'speech', 'rightEar.dataPoints', [{ level: 50, score: 16 }, { level: 60, score: 40 }, { level: 75, score: 56 }]);
+  setOverride(c, 'speech', 'rightEar.piMax', 56);
+  setOverride(c, 'speech', 'rightEar.score90', 36);
+  return c;
+}
+
+const CASES = [case01, case02, case05];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',

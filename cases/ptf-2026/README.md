@@ -16,3 +16,25 @@ Targets: occlusion effect (OEF) in low-frequency BC masking; BC vs speech maskin
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAALxCFKdBikIUpKDFKYxoZDgxjGQhClMGMQhCEIQoZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMSIsIlBURjAxIE9jY2x1ZGVkIGJvbmUiLFsxMCwzNSw0MCwxMDAsMTAwLDUwLDI1LDYwLDY1LDc1LDEwMF0sWzUsNSw1LDEwMCwxMDAsMTUsMjUsMjUsNjUsNDAsMTAwXV0) (215 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IhR-zwMj_______-AQRn7PBQK0qqv__tIBBQVEYwMSBPY2NsdWRlZCBib25l) (124 chars) |  |
+
+## PTF02 Nowhere to hide
+
+Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dilemma/overmasking/audiometer limits, secondary (AC) masking. Bilateral conductive loss (ABG about 45-50 dB). Starts on supra-aural headphones (IA 40): a true dilemma at most frequencies. Variant: switch to inserts (IA 50-60) and plateaus become reachable at some frequencies with 5 dB steps. Expected: recognise the bilateral conductive pattern early and plan; do BC both ears; check secondary AC masking; record limits correctly; no high-level ARTs with flat tymps; URGENT ENT referral - chronic smelly discharge, perforation and dizziness when water gets in the right ear (cholesteatoma/fistula concern).
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf02) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAALxCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIE5vd2hlcmUgdG8gaGlkZSIsWzEwLDU1LDUwLDEwMCwxMDAsNjAsMjUsNzAsNjUsODUsMTAwXSxbNSw1MCw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF1d) (220 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqAKAAD_______-AYCoALQAP_______4BBQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
+
+## PTF05 One side quiet
+
+Targets: speech masking using MASKED BC of the non-test ear; finding PImax and rollover; acoustic reflex patterns; asymmetry referral; counselling without alarm. Right asymmetric SNHL with disproportionately poor word recognition (PImax 56%, rollover to 36% at 90 dB HL) and absent reflexes with right-ear stimulation (retrocochlear pattern). Expected: mask the left ear for right speech; go louder to find PImax and notice rollover; recognise that right-stimulus reflexes are absent (right ipsi and probe-left contra); refer to ENT for investigation (MRI) under the asymmetry criteria. Counselling: the patient asks "Is it a tumour? My friend had a brain tumour." - give a clear, honest headline without alarm or false reassurance; avoid phrases like "missing nerves".
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf05) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAAJB0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (125 chars) |  |
+| speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUD___-qqqqAQRn7PBQKqqqv___4BBQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
