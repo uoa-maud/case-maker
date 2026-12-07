@@ -38,7 +38,7 @@ function case01() {
     'mask the left ear for right speech (presentation vs MASKED left BC exceeds speech IAA); no masking for left speech;',
     'contra ARTs first, recognise the conductive pattern; refer to ENT.',
     'Trap: omitting OEF gives undermasking at 500/1000 Hz, so right BC reads better than true (false early plateau).',
-    'Transducer: partial left wax on otoscopy means supra-aural headphones (the case starts on headphones; OEF 20 dB at 500, 10 dB at 1000 Hz). Otoscopy case to be added from the R2 library.',
+    'Transducer: partial left wax on otoscopy means supra-aural headphones (the case starts on headphones; OEF 20 dB at 500, 10 dB at 1000 Hz). Otoscopy: right ear shows a possible Schwartze sign (otosclerosis) - a discussion point.',
   ].join(' ');
   const p = c.history.patient;
   Object.assign(p, {
@@ -65,7 +65,9 @@ function case01() {
   // where the OEF at 500/1000 Hz is largest (20/10 dB) and the trap shows most clearly.
   c.otoscopy.title = c.meta.title;
   c.otoscopy.description = 'Adult with gradual right-sided hearing loss.';
-  c.otoscopy.findings = 'Right: canal clear, TM intact and normal in appearance. Left: partial wax, not occluding; TM partly visible and intact. Use supra-aural headphones (wax).';
+  c.otoscopy.findings = 'Right: canal clear, TM intact; possible reddish blush behind the TM (Schwartze sign). Left: partial wax, not occluding; TM partly visible and intact. Use supra-aural headphones (wax).';
+  c.otoscopy.caseId = 'case_co_1ziyqa'; // otoscopy library: left partially occluding wax (img_oqynka), right ?Schwartze (img_wf6axv)
+  c.meta.include.otoscopy = true;
   setAud(c, 'right',
     { 250: 50, 500: 50, 1000: 45, 2000: 45, 3000: 35, 4000: 35, 6000: 30, 8000: 30 },
     { 500: 10, 1000: 15, 2000: 30, 4000: 15 });
