@@ -7,7 +7,7 @@ generated simulator files in `out/`. History links work only once the case JSON 
 
 ## PTF01 Occluded bone
 
-Targets: occlusion effect (OEF) in low-frequency BC masking; BC vs speech masking rules; which ear for BC first. Expected: BC on the right first; mask right BC at all four frequencies, adding OEF at 500 and 1000 Hz for the occluded left ear; mask the left ear for right speech (presentation vs MASKED left BC exceeds speech IAA); no masking for left speech; contra ARTs first, recognise the conductive pattern; refer to ENT. Trap: omitting OEF gives undermasking at 500/1000 Hz, so right BC reads better than true (false early plateau).
+Targets: occlusion effect (OEF) in low-frequency BC masking; BC vs speech masking rules; which ear for BC first. Expected: BC on the right first; mask right BC at all four frequencies, adding OEF at 500 and 1000 Hz for the occluded left ear; mask the left ear for right speech (presentation vs MASKED left BC exceeds speech IAA); no masking for left speech; contra ARTs first, recognise the conductive pattern; refer to ENT. Trap: omitting OEF gives undermasking at 500/1000 Hz, so right BC reads better than true (false early plateau). Transducer: partial left wax on otoscopy means supra-aural headphones (the case starts on headphones; OEF 20 dB at 500, 10 dB at 1000 Hz). Otoscopy case to be added from the R2 library.
 
 | Simulator | Link | Notes |
 | --- | --- | --- |

@@ -52,9 +52,9 @@
     },
     "earHealth": {
       "experiences": [
-        "noConcerns"
+        "earWax"
       ],
-      "details": "No pain, discharge or blocked feeling. No ear infections as a child or adult."
+      "details": "No pain, discharge or blocked feeling. No ear infections. [ASK: wax or ear cleaning] Gets wax in the left ear; uses cotton buds now and then."
     },
     "ent": {
       "seen": false,
@@ -80,5 +80,5 @@
     },
     "otherConcerns": "Worried she is going deaf like her mother was."
   },
-  "updatedAt": "2026-12-07T22:45:41.583Z"
+  "updatedAt": "2026-12-07T22:47:42.447Z"
 }

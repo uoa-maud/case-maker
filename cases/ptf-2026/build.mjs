@@ -38,6 +38,7 @@ function case01() {
     'mask the left ear for right speech (presentation vs MASKED left BC exceeds speech IAA); no masking for left speech;',
     'contra ARTs first, recognise the conductive pattern; refer to ENT.',
     'Trap: omitting OEF gives undermasking at 500/1000 Hz, so right BC reads better than true (false early plateau).',
+    'Transducer: partial left wax on otoscopy means supra-aural headphones (the case starts on headphones; OEF 20 dB at 500, 10 dB at 1000 Hz). Otoscopy case to be added from the R2 library.',
   ].join(' ');
   const p = c.history.patient;
   Object.assign(p, {
@@ -53,13 +54,18 @@ function case01() {
   hx.tinnitus = { present: true, location: 'right', details: 'A low hum in the right ear, worse when it is quiet. Not pulsing. [ASK: how much it bothers you] Mildly annoying at night only.' };
   hx.soundSensitivity = { present: false, location: '', details: '' };
   hx.balance = { concern: 'none', details: '' };
-  hx.earHealth = { experiences: ['noConcerns'], details: 'No pain, discharge or blocked feeling. No ear infections as a child or adult.' };
+  hx.earHealth = { experiences: ['earWax'], details: 'No pain, discharge or blocked feeling. No ear infections. [ASK: wax or ear cleaning] Gets wax in the left ear; uses cotton buds now and then.' };
   hx.ent = { seen: false, history: [], details: '' };
   hx.generalHealth.majorIllnesses = 'None.';
   hx.generalHealth.medications = 'None regularly.';
   hx.noiseHistory = { type: [], details: 'No noisy work or hobbies.' };
   hx.familyHistory = { has: true, details: '[ASK: anyone in the family with hearing loss or ear problems] Her mother had "an operation on her ear" in her 40s because she was going deaf; she now hears well on that side.' };
   hx.otherConcerns = 'Worried she is going deaf like her mother was.';
+  // Otoscopy: partial (non-occluding) wax in the LEFT canal, so testing uses supra-aural headphones,
+  // where the OEF at 500/1000 Hz is largest (20/10 dB) and the trap shows most clearly.
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.description = 'Adult with gradual right-sided hearing loss.';
+  c.otoscopy.findings = 'Right: canal clear, TM intact and normal in appearance. Left: partial wax, not occluding; TM partly visible and intact. Use supra-aural headphones (wax).';
   setAud(c, 'right',
     { 250: 50, 500: 50, 1000: 45, 2000: 45, 3000: 35, 4000: 35, 6000: 30, 8000: 30 },
     { 500: 10, 1000: 15, 2000: 30, 4000: 15 });
