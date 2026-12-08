@@ -351,8 +351,9 @@ const CASES = [case01, case02, case03, case04, case05, case07, case09];
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',
   '(Simulated-Cases-Draft.md). Each case has a case-maker project (`*.casemaker.json`, open it in case-maker) and the',
-  'generated simulator files in `out/`. History links work only once the case JSON is committed to',
-  '`history-taking-simulator/cases/` and listed in `cases/index.json`.', ''];
+  'generated simulator files in `out/`. The history JSON files are published in',
+  '`history-taking-simulator/cases/` as `ptfNN-<name>.json` and listed in `cases/index.json` (branch `master`);',
+  'copy them across again after changing a history.', ''];
 
 for (const make of CASES) {
   const c = normaliseCase(make());
