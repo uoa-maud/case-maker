@@ -110,8 +110,9 @@ function case02() {
   hx.otherConcerns = 'Would like to hear the TV and grandchildren better.';
   c.otoscopy.title = c.meta.title;
   c.otoscopy.description = 'Adult with long-standing bilateral hearing loss and an intermittently discharging right ear.';
-  c.otoscopy.findings = 'Right: central perforation of the pars tensa with moist mucosa; no active discharge today. Left: dull, retracted TM with tympanosclerosis. Otoscopy case to be linked.';
-  c.meta.include.otoscopy = false;
+  c.otoscopy.findings = 'Right: TM perforation; no active discharge today. Left: intact, dull, retracted TM with amber middle-ear fluid (OME).';
+  c.otoscopy.caseId = 'case_ptf-02-nowhere-to-hide_kmnhs9'; // left img_icgzz0 (CHL/OME), right img_mp99af (perforation)
+  c.meta.include.otoscopy = true;
   setAud(c, 'right',
     { 250: 60, 500: 60, 1000: 55, 2000: 55, 3000: 60, 4000: 60, 6000: 65, 8000: 65 },
     { 500: 10, 1000: 10, 2000: 15, 4000: 20 });

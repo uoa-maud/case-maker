@@ -24,6 +24,7 @@ Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dile
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf02) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-02-nowhere-to-hide_kmnhs9) (86 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAALxCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIE5vd2hlcmUgdG8gaGlkZSIsWzEwLDU1LDUwLDEwMCwxMDAsNjAsMjUsNzAsNjUsODUsMTAwXSxbNSw1MCw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF1d) (220 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqAKAAD_______-AYCoALQAP_______4BBQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
