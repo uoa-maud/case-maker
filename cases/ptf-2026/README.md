@@ -61,6 +61,17 @@ Targets: speech masking using MASKED BC of the non-test ear; finding PImax and r
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUD___-qqqqAQIz9ngoFVVVX___8AhQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
 
+## PTF06 Floppy ears
+
+Targets: checking for canal collapse at otoscopy; spotting a false high-frequency air-bone gap and asymmetry on supra-aural headphones and retesting with inserts; occluding vs obscuring wax; Type Ad tympanometry and reflex artefacts (non-growing traces the device marks green at the usual pressure; a true reflex that grows appears once the pressure is moved 20-100 daPa from the peak). LEFT: collapsing canal under headphones (false gap rising to 25 dB at 4-6 kHz, gone with inserts); obscuring, not occluding, wax; normal Type A tympanogram. RIGHT: thin, hypermobile TM from a childhood perforation that healed (Type Ad, 2.1 mmho) with NO air-bone gap and present, growing reflexes. Debrief: why is this not ossicular discontinuity? (no air-bone gap in the Ad ear; reflexes present with the probe in that ear). True loss: bilateral sloping SNHL (presbycusis).
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf06) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAALxjnOhK2OfFDIcMdCEpW1z4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUQQhDIUxzmiAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNiIsIlBURjA2IEZsb3BweSBlYXJzIixbMjAsMjAsMCwxMDAsMTAwLDM1LDI1LDQ1LDY1LDYwLDEwMF0sWzIwLDIwLDAsMTAwLDEwMCwzNSwyNSw0NSw2NSw2MCwxMDBdXQ) (214 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=NNKADcPCvr7Ivr7IAYIz9looFVVVpVVVoAhQVEYwNiBGbG9wcHkgZWFycw) (122 chars) |  |
+
 ## PTF07 Through another voice
 
 Targets: directing questions to the patient (not the interpreter), short plain-language questions, checking the translation, asking for previous results, and offering a professional interpreter for future appointments (NZ best practice). The granddaughter sometimes answers for him ("He's fine, he just doesn't listen") unless the student addresses Mr Wong directly and asks her to translate. Jargon ("middle ear", "tinnitus", "family history") is translated badly and gets wrong answers. Hidden: hearing test 2 years ago at a private clinic, aids recommended but too expensive (funding options); discharging right ear as a child; 25 years in a garment factory; mother "deaf when old".

@@ -11,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 globalThis.window ??= globalThis;
 const { blankCase, normaliseCase, setReflexPattern, setOverride, setPaediatric } = await import('../../js/model.js');
 const { buildAll } = await import('../../js/encoders/index.js');
+const { ARTEFACT_PRESETS } = await import('../../vendor/pta/patient-model.js');
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXED_DATE = '2026-12-08T00:00:00.000Z';
@@ -346,7 +347,65 @@ function case04() {
   return c;
 }
 
-const CASES = [case01, case02, case03, case04, case05, case07, case09];
+// ─── Case 6 – "Floppy Ears" (collapsing canal L; hypermobile TM R) ──────────
+function case06() {
+  const c = base('c1a00006-0c1d-4e2b-9a01-000000000006', 'case-ptf06', 'PTF06 Floppy ears');
+  c.meta.notes = [
+    'Targets: checking for canal collapse at otoscopy; spotting a false high-frequency air-bone gap and asymmetry on supra-aural headphones and retesting with inserts;',
+    'occluding vs obscuring wax; Type Ad tympanometry and reflex artefacts (non-growing traces the device marks green at the usual pressure; a true reflex that grows appears once the pressure is moved 20-100 daPa from the peak).',
+    'LEFT: collapsing canal under headphones (false gap rising to 25 dB at 4-6 kHz, gone with inserts); obscuring, not occluding, wax; normal Type A tympanogram.',
+    'RIGHT: thin, hypermobile TM from a childhood perforation that healed (Type Ad, 2.1 mmho) with NO air-bone gap and present, growing reflexes.',
+    'Debrief: why is this not ossicular discontinuity? (no air-bone gap in the Ad ear; reflexes present with the probe in that ear). True loss: bilateral sloping SNHL (presbycusis).',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Joan Whitaker', age: '81', occupation: 'Retired primary school teacher', pronoun: 'she/her',
+    medicalKnowledge: 'basic', personality: 'neutral', chattiness: 3,
+    additionalNotes: 'Articulate; finds group conversation and the television hardest.',
+  });
+  c.history.meta = { category: ['Presbycusis'], difficulty: 'advanced', clinicianNotes: 'Fictional. PTF 2026 case 6. Collapsing canal (left) and hypermobile TM (right).' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'My family say I am missing more, especially at the dinner table, and the television has crept up.';
+  hx.previousHearingTest = { had: true, details: 'A test about 5 years ago at a private clinic; told "mild age-related loss". No hearing aids.' };
+  hx.hearing = { betterEar: 'same', decline: 'gradual', declineDetails: 'Slowly worse over 5-10 years, both ears about the same.' };
+  hx.tinnitus = { present: false, location: '', details: '' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'none', details: 'No dizziness. [ASK: falls] No falls.' };
+  hx.earHealth = { experiences: ['earWax', 'earInfections'], details: '[ASK: wax or ear cleaning] Gets wax in the left ear; has it syringed by the practice nurse now and then. [ASK: infections, perforation or burst eardrum] A burst right eardrum as a child after an ear infection; it healed on its own. No problems since.' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'High blood pressure.';
+  hx.generalHealth.medications = 'Blood pressure tablets.';
+  hx.noiseHistory = { type: ['none'], details: 'No noisy work or hobbies.' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = 'Wants to keep up with her book club.';
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.description = '81-year-old with gradual hearing loss in both ears. Examine both ears and check the canal entrances before choosing transducers.';
+  c.otoscopy.findings = 'Right: thin, mobile TM with a healed perforation (monomeric segment); canal clear. Left: wax obscuring part of the TM but not occluding; soft pinna, and the canal entrance closes when the tragus is pressed. Plan: inserts (collapsing left canal).';
+  c.meta.include.otoscopy = false; // otoscopy case to come
+  setAud(c, 'right',
+    { 250: 20, 500: 25, 1000: 25, 2000: 35, 3000: 45, 4000: 50, 6000: 60, 8000: 65 },
+    { 500: 25, 1000: 25, 2000: 35, 4000: 50 });
+  setAud(c, 'left',
+    { 250: 20, 500: 25, 1000: 30, 2000: 35, 3000: 45, 4000: 55, 6000: 60, 8000: 65 },
+    { 500: 25, 1000: 30, 2000: 35, 4000: 55 });
+  // PTA: collapsing LEFT canal under supra-aural headphones only. Starts on headphones.
+  const collapse = ARTEFACT_PRESETS.collapse.row;
+  setOverride(c, 'pta', 'patient.left.transducerArtefact.headphone',
+    Object.fromEntries([250, 500, 750, 1000, 1500, 2000, 3000, 4000, 6000, 8000].map((f) => [f, collapse[f] ?? 0])));
+  // Immittance: right Type Ad (healed perforation), no gap, true reflexes present at 95-100 dB
+  // with the probe in the right ear; the device flags the Ad artefacts. Left Type A.
+  setOverride(c, 'immittance', 'ears.right.tympType', 'Ad');
+  setOverride(c, 'immittance', 'ears.right.peakAdmittance', 2.1);
+  setOverride(c, 'immittance', 'ears.right.TPP', 0);
+  setOverride(c, 'immittance', 'ears.right.ECV', 1.1);
+  setOverride(c, 'immittance', 'ears.right.gradient', 60);
+  setOverride(c, 'immittance', 'ears.right.artefactFlagged', true);
+  setOverride(c, 'immittance', 'ears.right.reflexes.ipsi', { 500: 95, 1000: 95, 2000: 100 });
+  setOverride(c, 'immittance', 'ears.right.reflexes.contra', { 500: 95, 1000: 95, 2000: 100 });
+  setOverride(c, 'immittance', 'ears.left.ECV', 0.9);
+  return c;
+}
+
+const CASES = [case01, case02, case03, case04, case05, case06, case07, case09];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',
