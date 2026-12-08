@@ -448,6 +448,10 @@ function case08() {
     { 500: 25, 1000: 30, 2000: 45, 4000: 60 });
   // Speech: reluctant guesser, male recorded voice (from pronouns).
   setOverride(c, 'speech', 'guessing', 'reluctant');
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Both ears: normal TMs, no significant wax.';
+  c.otoscopy.caseId = 'case_ptf-case-8-hemi-45_th3b04'; // made by Mike in the otoscopy admin (left: img_n50y4x, right: img_apxor5)
+  c.meta.include.otoscopy = true;
   return c;
 }
 

@@ -90,6 +90,7 @@ Theme: "The reluctant guesser". Targets: speech-testing instructions (repeat the
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf08) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-8-hemi-45_th3b04) (82 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKhjoSpbGubFDIcMdCFLa5zYoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwOCIsIlBURjA4IEhlbWkgV2Fsa2VyIixbMjAsMjAsMCwxMDAsMTAwLDQwLDI1LDUwLDY1LDY1LDEwMF0sWzIwLDIwLDAsMTAwLDEwMCw0MCwyNSw1MCw2NSw2NSwxMDBdLCJtciJd) (220 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUCqqq0qqq0AQIz9ngoFVVVpVVVoAhQVEYwOCBIZW1pIFdhbGtlcg) (122 chars) |  |
