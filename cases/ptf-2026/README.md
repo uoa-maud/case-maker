@@ -13,7 +13,7 @@ Targets: occlusion effect (OEF) in low-frequency BC masking; BC vs speech maskin
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf01) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
 | otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_co_1ziyqa) (66 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAALxCFKdBikIUpKDFKYxoZDgxjGQhClMGMQhCEIQoZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCFKdBikIUpKDFKYxoZDgxjGQhClMGMQhCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMSIsIlBURjAxIE9jY2x1ZGVkIGJvbmUiLFsxMCwzNSw0MCwxMDAsMTAwLDUwLDI1LDYwLDY1LDc1LDEwMF0sWzUsNSw1LDEwMCwxMDAsMTUsMjUsMjUsNjUsNDAsMTAwXV0) (215 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IhR-zwMj_______-AQRn7PBQK0qqv__tIBBQVEYwMSBPY2NsdWRlZCBib25l) (124 chars) |  |
 
@@ -25,7 +25,7 @@ Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dile
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf02) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
 | otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-02-nowhere-to-hide_kmnhs9) (86 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAALxCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIE5vd2hlcmUgdG8gaGlkZSIsWzEwLDU1LDUwLDEwMCwxMDAsNjAsMjUsNzAsNjUsODUsMTAwXSxbNSw1MCw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF1d) (220 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqAKAAD_______-AYCoALQAP_______4BBQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
 
@@ -36,7 +36,7 @@ Targets: history depth (noise incl. firearms and which shoulder, last exposure, 
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf03) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAALxSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMyIsIlBURjAzIFRoZSBzdG9yeXRlbGxlciIsWzE1LDE1LDAsMTAwLDEwMCwyNSwyNSwzNSw2NSw1MCwxMDBdLFsxNSwxNSw1LDEwMCwxMDAsMzAsMjUsNDAsNjUsNTUsMTAwXV0) (219 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUCqqq0qqq0AQRn7PBQKqqrSqqrQBBQVEYwMyBUaGUgc3Rvcnl0ZWxsZXI) (127 chars) |  |
 
@@ -47,7 +47,7 @@ Targets: irregular tone timing; short presentations; counting responses to thres
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf04) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAAJxCEIUp0qTFDIcIQpSlQpSooZDlUQZFEQYpBCEIQhCDEIQhCFCo2QAAAAAAAAAAAAAAAAAA) (129 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKhCEIUp0qTFDIcIQpSlQpSooZDlUQZFEQYpBCEIQhCDEIQhCFCo2UUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 
 ## PTF05 One side quiet
 
@@ -56,7 +56,7 @@ Targets: speech masking using MASKED BC of the non-test ear; finding PImax and r
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf05) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAAJB0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (125 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKh0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUD___-qqqqAQRn7PBQKqqqv___4BBQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
 
@@ -67,7 +67,7 @@ Targets: directing questions to the patient (not the interpreter), short plain-l
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf07) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
-| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=UAAALyUqWxrnPgEMQhCEMY4ZDiEqUtjnwgEIYxCEIQoZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANSUqWxrnPgEMQhCEMY4ZDiEqUtjnwgEIYxCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 
 ## PTF09 No means no
 

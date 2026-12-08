@@ -7,7 +7,7 @@ its original (when served from the `Coding` root).
 
 | File | Source |
 |---|---|
-| `pta/share-codec.js`, `pta/utils.js`, `pta/obfuscate.js` | `uoa-maud/pta-simulator` `js/` |
+| `pta/share-codec.js`, `pta/utils.js`, `pta/obfuscate.js`, `pta/patient-model.js` (for `ARTEFACT_PRESETS`) | `uoa-maud/pta-simulator` `js/` |
 | `abr/codec.js` | `uoa-maud/abr-simulator` `js/codec.js` |
 | `play/case-codec.js` | `uoa-maud/play-simulator` `js/case-codec.js` |
 | `history/cases.js` | `uoa-maud/history-taking-simulator` `js/cases.js` |

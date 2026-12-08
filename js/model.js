@@ -190,14 +190,19 @@ export function derivePta(c) {
       cochlear[f] = clamp(r5(t.cochlear[f]), -10, 120);
       ipsi[f] = clamp(r5(t.gap[f]), 0, 120 - cochlear[f]);
     });
-    patient[ear] = { cochlear, ipsiConductive: ipsi, bcAttenuation: flatRow(FREQS, 0), ascDescDiff: flatRow(FREQS, 2), psychWidth: flatRow(FREQS, 4) };
+    patient[ear] = {
+      cochlear, ipsiConductive: ipsi, bcAttenuation: flatRow(FREQS, 0), ascDescDiff: flatRow(FREQS, 2), psychWidth: flatRow(FREQS, 4),
+      // dB lost from each earphone in this ear (collapsing canal, grommet/perforation, bowl, leaking tip); usually 0.
+      transducerArtefact: { headphone: flatRow(FREQS, 0), insertphone: flatRow(FREQS, 0) },
+    };
   });
   // BC occlusion effect for the covered (masked) ear, per AC transducer:
   // the simulator's standard values unless edited.
   patient.occlusion = { headphone: standardOcclusionRow('headphone'), insertphone: standardOcclusionRow('insertphone') };
   // Typical 400–600 ms; widen it for a slow or inconsistent responder.
   patient.responseLatency = { minMs: 400, maxMs: 600 };
-  patient.reliability = null; // unreliable responder: set via override 'patient.reliability'
+  // Unreliable responder (probabilities 0-1); all 0 = reliable (the simulator treats it as none).
+  patient.reliability = { falseResponse: 0, rhythmic: 0, afterMaskerChange: 0 };
   return {
     schemaVersion: 2,
     createdAt: new Date().toISOString(),

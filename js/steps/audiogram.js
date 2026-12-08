@@ -3,6 +3,7 @@
 import { h, section, labelled, simInput, stepHead, legend, resetOverrides } from '../ui.js';
 import { FREQS, BC_FREQS, EARS, earThresholds, avg, clamp, r5, setOverride } from '../model.js';
 import { occlusionPreset } from '../../vendor/pta/utils.js';
+import { ARTEFACT_PRESETS } from '../../vendor/pta/patient-model.js';
 import { generateEar, AGE_PERCENTILES, SNHL_SHAPES, CONDUCTIVE_SHAPES } from '../audiogram-generator.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -220,6 +221,26 @@ function occlusionPresetPicker(app) {
     h('span.hint', 'Measured: Wallaert et al. (2024), Table 7, up to 2 kHz.'));
 }
 
+// Applies one of the simulator's transducer-artefact presets to one ear
+// (collapsing canal under headphones; grommet/perforation, bowl or leaking tip with inserts).
+function artefactPresetPicker(app) {
+  const ear = h('select', h('option', { value: 'right' }, 'Right ear'), h('option', { value: 'left' }, 'Left ear'));
+  const sel = h('select', Object.entries(ARTEFACT_PRESETS).map(([v, p]) => h('option', { value: v }, p.label)));
+  const apply = () => {
+    const preset = ARTEFACT_PRESETS[sel.value];
+    const ts = preset.transducer ? [preset.transducer] : ['headphone', 'insertphone'];
+    ts.forEach((t) => {
+      resetOverrides(app.c, 'pta', `patient.${ear.value}.transducerArtefact.${t}`);
+      if (preset.transducer) FREQS.forEach((f) => setOverride(app.c, 'pta', `patient.${ear.value}.transducerArtefact.${t}.${f}`, preset.row[f] ?? 0));
+    });
+    app.refresh();
+  };
+  return h('div.inline', { style: { marginTop: '8px' } },
+    h('span.hint', 'Transducer artefact:'), h('span', { style: { width: '120px' } }, ear), h('span', { style: { width: '260px' } }, sel),
+    h('button.btn.small', { type: 'button', onclick: apply }, 'Apply'),
+    h('span.hint', 'Changes measured AC (and the masker), not the true hearing. Voss et al. (2000).'));
+}
+
 function ptaPanel(app) {
   const ctx = { c: app.c, key: 'pta', refresh: () => app.refresh() };
   const row = (label, path, cls) => h('tr', h('th.row-h', { class: cls }, label),
@@ -230,7 +251,10 @@ function ptaPanel(app) {
       simInput(ctx, 'toggleDirection', { label: 'Level control', options: [['up-louder', 'Up = louder'], ['up-quieter', 'Up = quieter']] }),
       labelled('Exam mode', h('label.check', simInput(ctx, 'locked', { type: 'checkbox' }), ' Hide thresholds and lock Edit Thresholds')),
       simInput(ctx, 'patient.responseLatency.minMs', { label: 'Response delay min (ms)', min: 0, max: 3000, step: 50, hint: 'Typical 400–600 ms; e.g. 700–1200 for a slow responder.' }),
-      simInput(ctx, 'patient.responseLatency.maxMs', { label: 'Response delay max (ms)', min: 0, max: 3000, step: 50 })),
+      simInput(ctx, 'patient.responseLatency.maxMs', { label: 'Response delay max (ms)', min: 0, max: 3000, step: 50 }),
+      simInput(ctx, 'patient.reliability.falseResponse', { label: 'False responses (0–1)', min: 0, max: 1, step: 0.05, hint: 'Unreliable responder: chance of pressing to an unheard tone. 0 = reliable.' }),
+      simInput(ctx, 'patient.reliability.rhythmic', { label: 'Extra if timing is steady (0–1)', min: 0, max: 1, step: 0.05 }),
+      simInput(ctx, 'patient.reliability.afterMaskerChange', { label: 'Extra after masker raised (0–1)', min: 0, max: 1, step: 0.05, hint: 'Also the chance of pressing as the masker goes up. Re-instruct halves all three.' })),
     h('details', { style: { marginTop: '12px' } },
       h('summary', 'Per-frequency patient model (advanced)'),
       h('p.hint', 'Cochlear = true bone-conduction threshold; conductive = air–bone gap added to air conduction. BC transmission loss worsens bone conduction reaching that cochlea without changing its cochlear threshold or AC, so ear-specific BC = cochlear + BC transmission loss (e.g. a Carhart notch; usually 0). Interaural attenuation controls cross-hearing. Occlusion = dB added to BC in the ear covered by the masking earphone, for each transducer.'),
@@ -250,8 +274,13 @@ function ptaPanel(app) {
         row('IA headphones', 'patient.crossIAA.headphone'),
         row('IA inserts', 'patient.crossIAA.insertphone'),
         row('Occlusion headphones', 'patient.occlusion.headphone'),
-        row('Occlusion inserts', 'patient.occlusion.insertphone'))),
+        row('Occlusion inserts', 'patient.occlusion.insertphone'),
+        row('R headphone artefact', 'patient.right.transducerArtefact.headphone', 'r'),
+        row('R insert artefact', 'patient.right.transducerArtefact.insertphone', 'r'),
+        row('L headphone artefact', 'patient.left.transducerArtefact.headphone', 'l'),
+        row('L insert artefact', 'patient.left.transducerArtefact.insertphone', 'l'))),
       occlusionPresetPicker(app),
+      artefactPresetPicker(app),
       h('button.btn.small', { type: 'button', style: { marginTop: '8px' }, onclick: () => { resetOverrides(app.c, 'pta', 'patient'); app.refresh(); } }, 'Reset model to audiogram')));
 }
 
