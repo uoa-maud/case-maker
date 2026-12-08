@@ -5,7 +5,7 @@ import { bytesToBase64Url, stringToBase64 } from './base64url.js';
 import { resolve } from '../model.js';
 import { simBase } from '../config.js';
 
-const CASE_CODEC_VERSION = 2;
+const CASE_CODEC_VERSION = 3;
 const PROBE_FIT_SEVERITIES = ['mild', 'moderate', 'severe'];
 const TYMP_TYPES = ['A', 'As', 'Ad', 'Ar', 'B', 'C', 'other'];
 // 'biphasic' was appended after 'other' in the simulator's codec, keeping old indices valid.
@@ -38,6 +38,8 @@ function packEar(w, ear) {
   const fit = ear.probeFit || {};
   w.write(Math.max(0, Math.min(100, Math.round(Number(fit.prob) || 0))), 7);
   w.write(enumIndex(PROBE_FIT_SEVERITIES, fit.severity, 1), 2);
+  // v3: the device flags Type Ad artefacts as present (green)
+  w.write(ear.artefactFlagged ? 1 : 0, 1);
 }
 
 export function encodePatientCompact(p) {

@@ -394,6 +394,8 @@ export function deriveImmittance(c) {
       reflexShape: 'standard',
       // Chance (%) that each probe insertion gives a noisy fit, and how noisy.
       probeFit: { prob: 0, severity: 'moderate' },
+      // Type Ad: the device's green box also flags artefact traces (they don't grow).
+      artefactFlagged: false,
       reflexes: {
         ipsi: Object.fromEntries([500, 1000, 2000].map((f) => [f, reflexLevel(ear, ear, false, f)])),
         contra: Object.fromEntries([500, 1000, 2000].map((f) => [f, reflexLevel(ear, other, true, f)])),

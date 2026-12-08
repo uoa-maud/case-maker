@@ -16,7 +16,7 @@ Targets: occlusion effect (OEF) in low-frequency BC masking; BC vs speech maskin
 | otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_co_1ziyqa) (66 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCFKdBikIUpKDFKYxoZDgxjGQhClMGMQhCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMSIsIlBURjAxIE9jY2x1ZGVkIGJvbmUiLFsxMCwzNSw0MCwxMDAsMTAwLDUwLDI1LDYwLDY1LDc1LDEwMF0sWzUsNSw1LDEwMCwxMDAsMTUsMjUsMjUsNjUsNDAsMTAwXV0) (215 chars) |  |
-| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IhR-zwMj_______-AQRn7PBQK0qqv__tIBBQVEYwMSBPY2NsdWRlZCBib25l) (124 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MhR-zwMj_______-AQIz9ngoFaVVX__2kAhQVEYwMSBPY2NsdWRlZCBib25l) (124 chars) |  |
 
 ## PTF02 Nowhere to hide
 
@@ -28,7 +28,7 @@ Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dile
 | otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-02-nowhere-to-hide_kmnhs9) (86 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIE5vd2hlcmUgdG8gaGlkZSIsWzEwLDU1LDUwLDEwMCwxMDAsNjAsMjUsNzAsNjUsODUsMTAwXSxbNSw1MCw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF1d) (220 chars) |  |
-| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqAKAAD_______-AYCoALQAP_______4BBQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=OAqAKAAD_______-AUBUAFoAH_______8AhQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
 
 ## PTF03 The storyteller
 
@@ -39,7 +39,7 @@ Targets: history depth (noise incl. firearms and which shoulder, last exposure, 
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf03) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMyIsIlBURjAzIFRoZSBzdG9yeXRlbGxlciIsWzE1LDE1LDAsMTAwLDEwMCwyNSwyNSwzNSw2NSw1MCwxMDBdLFsxNSwxNSw1LDEwMCwxMDAsMzAsMjUsNDAsNjUsNTUsMTAwXV0) (219 chars) |  |
-| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUCqqq0qqq0AQRn7PBQKqqrSqqrQBBQVEYwMyBUaGUgc3Rvcnl0ZWxsZXI) (127 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUCqqq0qqq0AQIz9ngoFVVVpVVVoAhQVEYwMyBUaGUgc3Rvcnl0ZWxsZXI) (127 chars) |  |
 
 ## PTF04 Click-happy
 
@@ -59,7 +59,7 @@ Targets: speech masking using MASKED BC of the non-test ear; finding PImax and r
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf05) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKh0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
-| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUD___-qqqqAQRn7PBQKqqqv___4BBQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUD___-qqqqAQIz9ngoFVVVX___8AhQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
 
 ## PTF07 Through another voice
 
@@ -78,4 +78,4 @@ Targets (CPA craft): statements not questions; demonstrate rather than instruct;
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf09) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
 | play | [open](https://uoa-maud.github.io/play-simulator/index.html#case=~EAAWkEoDJaPGSgeMkY8AIcZyFIYhxnIYhxFQVEYwOSBObyBtZWFucyBubzQteWVhci1vbGQsIHNoeSB3aXRoIG5ldyBhZHVsdHMsIHNheXMgIm5vIiB0byBxdWVzdGlvbnMuIFRocmVlIGVhciBpbmZlY3Rpb25zIHRoaXMgd2ludGVyLg) (237 chars) | The link adds a "Shared via link" card to the play simulator home page; click it to start. |
-| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqACMAD_______-AYCoAIwAP_______4BBQVEYwOSBObyBtZWFucyBubw) (122 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=OAqACMAD_______-AUBUAEYAH_______8AhQVEYwOSBObyBtZWFucyBubw) (122 chars) |  |
