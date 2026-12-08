@@ -178,6 +178,10 @@ function case05() {
   setOverride(c, 'speech', 'rightEar.dataPoints', [{ level: 50, score: 16 }, { level: 60, score: 40 }, { level: 75, score: 56 }]);
   setOverride(c, 'speech', 'rightEar.piMax', 56);
   setOverride(c, 'speech', 'rightEar.score90', 36);
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Both ears: normal TMs, no significant wax.';
+  c.otoscopy.caseId = 'case_ptf-case-5-mei-54_qbqxh9'; // otoscopy library (left: img_n50y4x, right: img_wf6axv)
+  c.meta.include.otoscopy = true;
   return c;
 }
 
@@ -229,6 +233,10 @@ function case09() {
   setOverride(c, 'play', 'engagementDecayRate', 1.3);
   setOverride(c, 'play', 'responseBudget', 90);
   // Immittance: bilateral OME (child under 6 -> Type B derived from the gap); normal ECV.
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Both ears: dull, retracted TMs consistent with middle-ear fluid (glue ear); no perforation.';
+  c.otoscopy.caseId = 'case_ptf-case-9-ruby-4_46av63'; // otoscopy library (left: img_icgzz0, right: img_ar1a2i)
+  c.meta.include.otoscopy = true;
   return c;
 }
 
@@ -269,6 +277,10 @@ function case03() {
   setAud(c, 'left',
     { 250: 15, 500: 20, 1000: 20, 1500: 30, 2000: 35, 3000: 60, 4000: 70, 6000: 65, 8000: 55 },
     { 500: 20, 1000: 20, 2000: 35, 4000: 65 });
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Both ears: normal TMs, no significant wax.';
+  c.otoscopy.caseId = 'case_ptf-case-3-barry-69_ptdnsr'; // otoscopy library (left: img_n50y4x, right: img_wf6axv)
+  c.meta.include.otoscopy = true;
   return c;
 }
 
@@ -348,6 +360,10 @@ function case04() {
   setAud(c, 'right', { 250: 10, 500: 10, 1000: 10, 2000: 15, 3000: 25, 4000: 35, 6000: 40, 8000: 35 }, { 500: 10, 1000: 10, 2000: 15, 4000: 35 });
   setAud(c, 'left', { 250: 10, 500: 10, 1000: 15, 2000: 15, 3000: 30, 4000: 40, 6000: 40, 8000: 40 }, { 500: 10, 1000: 15, 2000: 15, 4000: 40 });
   setOverride(c, 'pta', 'patient.reliability', { falseResponse: 0.05, rhythmic: 0.35, afterMaskerChange: 0.5 });
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Both ears: normal TMs, no significant wax.';
+  c.otoscopy.caseId = 'case_ptf-case-4-sandra-52_3dpwoe'; // otoscopy library (left: img_n50y4x, right: img_wf6axv)
+  c.meta.include.otoscopy = true;
   return c;
 }
 

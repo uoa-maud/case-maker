@@ -37,6 +37,7 @@ Theme: "The storyteller". Targets: history depth (noise incl. firearms and which
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf03) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-3-barry-69_ptdnsr) (83 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMyIsIlBURjAzIEJhcnJ5IFRob21wc29uIixbMTUsMTUsMCwxMDAsMTAwLDI1LDI1LDM1LDY1LDUwLDEwMF0sWzE1LDE1LDUsMTAwLDEwMCwzMCwyNSw0MCw2NSw1NSwxMDBdLCJtIl0) (223 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUCqqq0qqq0AQIz9ngoFVVVpVVVoAhQVEYwMyBCYXJyeSBUaG9tcHNvbg) (126 chars) |  |
@@ -48,6 +49,7 @@ Theme: "Click-happy". Targets: irregular tone timing; short presentations; count
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf04) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-4-sandra-52_3dpwoe) (84 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKhCEIUp0qTFDIcIQpSlQpSooZDlUQZFEQYpBCEIQhCDEIQhCFCo2UUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 
 ## PTF05 One side quiet (Mei Chen)
@@ -57,6 +59,7 @@ Theme: "One side quiet". Targets: speech masking using MASKED BC of the non-test
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf05) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-5-mei-54_qbqxh9) (81 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKh0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (133 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE1laSBDaGVuIixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdLCJmIl0) (211 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUD___-qqqqAQIz9ngoFVVVX___8AhQVEYwNSBNZWkgQ2hlbg) (118 chars) |  |
@@ -102,5 +105,6 @@ Theme: "No means no". Targets (CPA craft): statements not questions; demonstrate
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf09) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-9-ruby-4_46av63) (81 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | play | [open](https://uoa-maud.github.io/play-simulator/index.html#case=~EAAWkEoDJaPGSgeMkY8AIcZyFIYhxnIYhw9QVEYwOSBSdWJ5IFRhbmU0LXllYXItb2xkLCBzaHkgd2l0aCBuZXcgYWR1bHRzLCBzYXlzICJubyIgdG8gcXVlc3Rpb25zLiBUaHJlZSBlYXIgaW5mZWN0aW9ucyB0aGlzIHdpbnRlci4) (234 chars) | The link adds a "Shared via link" card to the play simulator home page; click it to start. |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=OAqACMAD_______-AUBUAEYAH_______8AhQVEYwOSBSdWJ5IFRhbmU) (119 chars) |  |
