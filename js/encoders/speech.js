@@ -1,5 +1,6 @@
-// Speech testing simulator: index.html?case=base64url(JSON [id, name, rightArr, leftArr]),
+// Speech testing simulator: index.html?case=base64url(JSON [id, name, rightArr, leftArr, flags?]),
 // the compact array form made by exportPatientAsLink in speech-testing-simulator/index.html.
+// flags (optional, encodePatientFlags): 'f'/'m' = sex (recorded voice), 'x' = recorded voice only, 'r' = reluctant guesser.
 import { stringToBase64Url } from './base64url.js';
 import { resolve } from '../model.js';
 import { simBase } from '../config.js';
@@ -19,6 +20,10 @@ function compactEar(ear) {
   ];
 }
 
+export function speechFlags(p) {
+  return (p.sex === 'female' ? 'f' : p.sex === 'male' ? 'm' : '') + (p.voiceLocked ? 'x' : '') + (p.guessing === 'reluctant' ? 'r' : '');
+}
+
 export function build(c, target) {
   const p = resolve(c, 'speech');
   const warnings = [];
@@ -26,5 +31,8 @@ export function build(c, target) {
     if (ear.dataPoints.length > 8) warnings.push(`Speech ${side}: the simulator's admin only shows 8 data points.`);
   });
   const payload = [p.id, p.name, compactEar(p.rightEar), compactEar(p.leftEar)];
+  const flags = speechFlags(p);
+  if (flags) payload.push(flags);
+  if (p.voiceLocked && !p.sex) warnings.push('Speech: recorded voice only, but no sex set — students will hear the female voice.');
   return { url: `${simBase('speech', target)}index.html?case=${stringToBase64Url(JSON.stringify(payload))}`, warnings, files: [], note: '' };
 }

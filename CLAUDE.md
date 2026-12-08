@@ -65,7 +65,7 @@ All links must stay **under 255 characters** (MS Word hyperlinks / LMS fields).
 | Otoscopy | `index.html?case=<caseId>` | Case must exist in the otoscopy repo (created on the Otoscopy step) |
 | PTA | `index.html#c=<compact>` + v2 session `.json` | Vendored `share-codec.js`; locked = exam mode (XOR); `#c=` drops patientInfo |
 | Play | `index.html#case=~<compact>` + raw case `.json` | Vendored `play/case-codec.js`; falls back to base64url JSON wrapper when `canEncode` is false (clip restrictions, off-grid) |
-| Speech | `index.html?case=<b64url [id,name,R,L]>` | Query param, not hash |
+| Speech | `index.html?case=<b64url [id,name,R,L,flags?]>` | Query param, not hash. Optional flags: `f`/`m` sex (from history pronouns), `x` recorded voice only, `r` reluctant guesser (Full simulation mode) |
 | Immittance | `index.html#case=<compact>` | Port of `caseCodec.js`; `REFLEX_SHAPES` has `biphasic` appended after `other` (index 4); lossless legacy JSON link as fallback |
 | DPOAE | `index.html#case=z<b64url deflate-raw JSON>` | `CompressionStream('deflate-raw')` |
 | ABR | `index.html#case=<ABRCodec>` | Vendored `abr/codec.js` (v4) |
@@ -83,6 +83,10 @@ encoder — and push the simulator **before** case-maker, or live links break.
   90, else the curve's value at 90 dB HL; `deriveSpeech` uses any hand-edited dataPoints/piMax/bestAC for this.
   The field's hint says "Not used by the simulator for this ear" when it is ignored. A test proves the simulator's
   curve is identical at every level with either value.
+
+## Speech full simulation (speech-testing-simulator)
+- The simulator has a Full simulation mode: CVC List 1–12, word buttons, recorded (Kokoro TTS, `audio/female|male/`) or browser voices, look-up responses in `cvc-words.js`. The list's true score is still the snapped PI-curve score.
+- case-maker sets `sex` (from `history.patient.pronoun`: she → female, he → male), `voiceLocked` (exams) and `guessing` on the Speech step; they ride in the link's optional 5th element.
 
 ## Print sheets (js/print-sheet.js, Links & files step)
 - "🖨 Student sheet" / "🖨 Instructor sheet" call `printSheet(c, built, mode)`: it appends a `.print-sheet` element to

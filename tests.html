@@ -247,16 +247,26 @@ await attempt('Immittance biphasic', async () => {
 
 // Speech
 const speechSrc = await text('../speech-testing-simulator/index.html');
-const speech = new Function(extractFunctions(speechSrc, ['decodeBase64Url', 'denormaliseCompactEar', 'numOr', 'normaliseEar'])
-  + ';return {decodeBase64Url, denormaliseCompactEar, normaliseEar};')();
+const speech = new Function(extractFunctions(speechSrc, ['decodeBase64Url', 'denormaliseCompactEar', 'numOr', 'normaliseEar', 'patientExtras', 'decodePatientFlags'])
+  + ';return {decodeBase64Url, denormaliseCompactEar, normaliseEar, decodePatientFlags};')();
 function speechLoad(url) {
   // Mirrors importPatientFromLink() in speech-testing-simulator/index.html.
-  const [id, name, rightEar, leftEar] = JSON.parse(speech.decodeBase64Url(new URL(url).searchParams.get('case')));
-  return { id, name, rightEar: speech.normaliseEar(speech.denormaliseCompactEar(rightEar)), leftEar: speech.normaliseEar(speech.denormaliseCompactEar(leftEar)) };
+  const [id, name, rightEar, leftEar, flags] = JSON.parse(speech.decodeBase64Url(new URL(url).searchParams.get('case')));
+  const x = speech.decodePatientFlags(flags);
+  return { id, name, rightEar: speech.normaliseEar(speech.denormaliseCompactEar(rightEar)), leftEar: speech.normaliseEar(speech.denormaliseCompactEar(leftEar)),
+    sex: x.sex || '', voiceLocked: !!x.voiceLocked, guessing: x.guessing || 'normal' };
 }
 for (const [fx, c] of Object.entries(FIXTURES)) {
   await attempt(`Speech ${fx}`, async () => check(`Speech ${fx}`, speechLoad(ENCODERS.speech.build(c, 'deployed').url), resolve(c, 'speech')));
 }
+await attempt('Speech voice/guessing flags', async () => {
+  const c = clone(FIXTURES.adult);
+  setOverride(c, 'speech', 'sex', 'male');
+  setOverride(c, 'speech', 'voiceLocked', true);
+  setOverride(c, 'speech', 'guessing', 'reluctant');
+  const url = ENCODERS.speech.build(c, 'deployed').url;
+  check('Speech voice/guessing flags', { ...speechLoad(url), short: url.length < 255 }, { ...resolve(c, 'speech'), short: true });
+});
 await attempt('Speech 0% scores', async () => {
   const c = clone(FIXTURES.adult);
   setOverride(c, 'speech', 'leftEar.piMax', 0);

@@ -295,7 +295,20 @@ export function deriveSpeech(c) {
     ['dataPoints', 'piMax', 'bestAC'].forEach((f) => { if (`${key}.${f}` in ov) effective[f] = clone(ov[`${key}.${f}`]); });
     return { ...base, score90: autoScore90(effective) };
   };
-  return { id: caseSlugId(c), name: caseTitle(c), rightEar: ear('right'), leftEar: ear('left') };
+  return {
+    id: caseSlugId(c), name: caseTitle(c), rightEar: ear('right'), leftEar: ear('left'),
+    // Full simulation (word by word): voice sex from the history's pronouns, exam lock, guessing
+    sex: speechSexFromPronoun(c.history?.patient?.pronoun),
+    voiceLocked: false,
+    guessing: 'normal',
+  };
+}
+
+export function speechSexFromPronoun(pronoun) {
+  const p = String(pronoun || '').toLowerCase();
+  if (p.startsWith('she')) return 'female';
+  if (p.startsWith('he')) return 'male';
+  return '';
 }
 
 export const TYMP_PRESETS = {

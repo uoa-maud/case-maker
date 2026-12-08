@@ -1,4 +1,4 @@
-import { h, section, simInput, stepHead, legend } from '../ui.js';
+import { h, section, simInput, stepHead, legend, labelled } from '../ui.js';
 import { resolve, isOverridden, setOverride, clearOverride, clone, speechCurvePeaksBelow90 } from '../model.js';
 import { buildPICurve } from '../../vendor/speech/pi-curve.js';
 
@@ -86,6 +86,14 @@ export function render(app) {
     stepHead(app, 'Speech testing', 'Word recognition per ear. Values start from the audiogram; edit anything to shape the curve.', ['speech']),
     legend(),
     h('div.grid.two', { style: { marginTop: '10px' } }, ear('rightEar', 'Right ear', 'r'), ear('leftEar', 'Left ear', 'l')),
+    section('Full simulation (word by word)',
+      h('div.grid',
+        simInput(ctx, 'sex', { label: 'Patient voice', options: [['', 'Not set (student picks)'], ['female', 'Female'], ['male', 'Male']],
+          hint: 'Starts from the history pronouns. Sets the recorded voice and which browser voices are listed first.' }),
+        simInput(ctx, 'guessing', { label: 'Guessing', options: [['normal', 'Guesses when told to'], ['reluctant', 'Reluctant guesser']],
+          hint: 'A reluctant guesser still says “don’t know” to some words after instructions, until the student encourages them again.' }),
+        labelled('Exams', h('label.check', simInput(ctx, 'voiceLocked', { type: 'checkbox' }), ' Recorded voice only (every student hears the same voice)'))),
+      h('p.hint', 'Used only in the simulator’s Full simulation mode, where students present each CVC word and score what the patient says.')),
     section('Preview', speechSvg(p), h('p.hint', 'The curve the simulator will use. Dots are your data points; the square marks the score at 90 dB HL (rollover ends there when it is below PI max).')),
   );
 }
