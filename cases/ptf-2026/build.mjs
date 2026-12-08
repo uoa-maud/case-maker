@@ -6,8 +6,11 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { blankCase, normaliseCase, setReflexPattern, setOverride, speechCurvePeaksBelow90 } from '../../js/model.js';
-import { buildAll } from '../../js/encoders/index.js';
+// Some vendored codecs (e.g. play) attach themselves to `window`; give Node one
+// before loading the encoders.
+globalThis.window ??= globalThis;
+const { blankCase, normaliseCase, setReflexPattern, setOverride, setPaediatric } = await import('../../js/model.js');
+const { buildAll } = await import('../../js/encoders/index.js');
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIXED_DATE = '2026-12-08T00:00:00.000Z';
@@ -177,7 +180,58 @@ function case05() {
   return c;
 }
 
-const CASES = [case01, case02, case05];
+// ─── Case 9 – "No Means No" (paediatric CPA) ──────────────────────────────
+function case09() {
+  const c = base('c1a00009-0c1d-4e2b-9a01-000000000009', 'case-ptf09', 'PTF09 No means no');
+  c.meta.include = { history: true, otoscopy: false, pta: false, play: true, speech: false, immittance: true, dpoae: false, abr: false };
+  c.meta.notes = [
+    'Targets (CPA craft): statements not questions; demonstrate rather than instruct; long-wait conditioning before phones; set up and hand over the toy BEFORE placing phones;',
+    'frequency order per UNHSEIP; ascend quickly; audible or VISUAL praise once the loss is evident; never reinforce a false response; warn when the sound changes;',
+    'do not change game and ear together; BC early to show the loss is conductive; step masking with OEF at 500/1000 Hz; turn masking off afterwards.',
+    'Simulator: this child is quick to false-respond and tires fast (falsePositiveSusceptibility 1.6, engagementDecayRate 1.3, response budget 90) - reinforcing false responses or slow ascents',
+    'lose her quickly; changing game restores novelty. Behaviours not yet in the simulator (refusing after questions, pulling off phones, missing quiet praise) are debrief points for the PTF.',
+  ].join(' ');
+  setPaediatric(c, true);
+  Object.assign(c.history.patient, {
+    name: 'Ruby Tane', age: '4', occupation: 'Kindergarten', pronoun: 'she/her',
+    caregiverName: 'Kiri Tane', caregiverRelationship: 'mother',
+    medicalKnowledge: 'basic', personality: 'anxious', chattiness: 3,
+    additionalNotes: 'Ruby is 4 years 1 month. Mum answers the history.',
+  });
+  c.history.meta = { category: ['Conductive/Otitis media'], difficulty: 'moderate', clinicianNotes: 'Fictional. PTF 2026 case 9. Bilateral OME, mild conductive loss.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'She says "what?" all the time, and kindy say she does not always come when called. The GP sent us after her last ear infection.';
+  hx.previousHearingTest = { had: false, details: '[ASK: newborn screening] Passed her newborn hearing screen. [ASK: B4 School Check] Not done yet.' };
+  hx.hearing = { betterEar: 'unknown', decline: 'fluctuating', declineDetails: 'Seems worse when she has a cold. [ASK: TV] Sits close to the TV.' };
+  hx.tinnitus = { present: false, location: '', details: '' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'none', details: 'Mum has not noticed any clumsiness.' };
+  hx.earHealth = { experiences: ['earInfections'], details: '[ASK: how many ear infections] Three this winter, treated with antibiotics. [ASK: most recent] The last one finished about three weeks ago. No discharge. [ASK: snoring or mouth breathing] Snores and breathes through her mouth most nights.' };
+  hx.ent = { seen: false, history: [], details: 'Not seen ENT; the GP mentioned a referral.' };
+  hx.generalHealth.majorIllnesses = 'None apart from ear infections.';
+  hx.generalHealth.medications = 'None now.';
+  hx.noiseHistory = { type: ['none'], details: '' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = 'Speech "a bit behind her cousin" of the same age.';
+  const ph = c.history.paediatricHistory;
+  ph.prenatalAndPerinatal = { gestationalAge: '39 weeks', birthWeight: '3.3 kg', nicuAdmission: false, perinatalInfections: '', perinatalHypoxia: false, jaundice: false, ototoxicAntibiotics: false, congenitalAnomalies: '' };
+  ph.hearingScreening = { newbornScreening: { result: 'pass', technology: 'AABR', notes: '' }, b4SchoolCheck: { result: '', notes: 'Not yet done.' }, currentDevices: '' };
+  ph.speechAndLanguage = { firstBabble: 'About 7 months', firstWord: 'About 14 months', twoWordCombinations: 'About 2.5 years', currentVocabulary: 'Short sentences of 3-4 words', intelligibility: 'Family understand most; strangers about half', receptiveExpressiveNotes: 'Follows one-step instructions well; two-step when she is listening', languages: 'English, some te reo Maori at kindy', speechLanguageTherapy: 'None' };
+  ph.generalDevelopment = { grossMotor: 'Normal', fineMotor: 'Normal', cognitive: 'No concerns', social: 'Shy with new adults; says "no" to anything asked as a question', earlyIntervention: 'None', schoolProgress: 'Kindergarten 3 days a week', developmentalDiagnoses: 'None' };
+  ph.functionalImpact = { homeImpact: 'Asks "what?" a lot; TV loud', schoolImpact: 'Kindy say she does not always respond when called', socialParticipation: 'Plays well one-to-one', listeningFatigue: '', noiseExposure: '', existingSupport: '' };
+  ph.jcihRiskFactors = [];
+  setAud(c, 'right', { 500: 35, 1000: 30, 2000: 25, 4000: 30 }, { 500: 10, 1000: 5, 2000: 10, 4000: 10 });
+  setAud(c, 'left', { 500: 35, 1000: 30, 2000: 30, 4000: 35 }, { 500: 10, 1000: 5, 2000: 10, 4000: 10 });
+  // Child behaviour: quick to false-respond, tires fast.
+  setOverride(c, 'play', 'vignette', '4-year-old, shy with new adults, says "no" to questions. Three ear infections this winter.');
+  setOverride(c, 'play', 'falsePositiveSusceptibility', 1.6);
+  setOverride(c, 'play', 'engagementDecayRate', 1.3);
+  setOverride(c, 'play', 'responseBudget', 90);
+  // Immittance: bilateral OME (child under 6 -> Type B derived from the gap); normal ECV.
+  return c;
+}
+
+const CASES = [case01, case02, case05, case09];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',

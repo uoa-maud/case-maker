@@ -39,3 +39,13 @@ Targets: speech masking using MASKED BC of the non-test ear; finding PImax and r
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAAJB0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (125 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUD___-qqqqAQRn7PBQKqqqv___4BBQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
+
+## PTF09 No means no
+
+Targets (CPA craft): statements not questions; demonstrate rather than instruct; long-wait conditioning before phones; set up and hand over the toy BEFORE placing phones; frequency order per UNHSEIP; ascend quickly; audible or VISUAL praise once the loss is evident; never reinforce a false response; warn when the sound changes; do not change game and ear together; BC early to show the loss is conductive; step masking with OEF at 500/1000 Hz; turn masking off afterwards. Simulator: this child is quick to false-respond and tires fast (falsePositiveSusceptibility 1.6, engagementDecayRate 1.3, response budget 90) - reinforcing false responses or slow ascents lose her quickly; changing game restores novelty. Behaviours not yet in the simulator (refusing after questions, pulling off phones, missing quiet praise) are debrief points for the PTF.
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf09) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| play | [open](https://uoa-maud.github.io/play-simulator/index.html#case=~EAAWkEoDJaPGSgeMkY8AIcZyFIYhxnIYhxFQVEYwOSBObyBtZWFucyBubzQteWVhci1vbGQsIHNoeSB3aXRoIG5ldyBhZHVsdHMsIHNheXMgIm5vIiB0byBxdWVzdGlvbnMuIFRocmVlIGVhciBpbmZlY3Rpb25zIHRoaXMgd2ludGVyLg) (237 chars) | The link adds a "Shared via link" card to the play simulator home page; click it to start. |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqACMAD_______-AYCoAIwAP_______4BBQVEYwOSBObyBtZWFucyBubw) (122 chars) |  |

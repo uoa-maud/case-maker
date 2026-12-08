@@ -1,0 +1,56 @@
+{
+  "name": "PTF09 No means no",
+  "vignette": "4-year-old, shy with new adults, says \"no\" to questions. Three ear infections this winter.",
+  "trueThreshold": {
+    "right": {
+      "500": 10,
+      "1000": 5,
+      "2000": 10,
+      "4000": 10
+    },
+    "left": {
+      "500": 10,
+      "1000": 5,
+      "2000": 10,
+      "4000": 10
+    }
+  },
+  "conductiveLoss": {
+    "right": {
+      "500": 25,
+      "1000": 25,
+      "2000": 15,
+      "4000": 20
+    },
+    "left": {
+      "500": 25,
+      "1000": 25,
+      "2000": 20,
+      "4000": 25
+    }
+  },
+  "startingFatigue": 0,
+  "startingPhase": "conditioning",
+  "responseBudget": 90,
+  "engagementDecayRate": 1.3,
+  "falsePositiveSusceptibility": 1.6,
+  "games": {
+    "cars": {
+      "baseResponseLevel": 50,
+      "conditioningGainRate": 0.9,
+      "startingConditioning": 30
+    },
+    "horses": {
+      "baseResponseLevel": 50,
+      "conditioningGainRate": 0.8,
+      "startingConditioning": 30
+    },
+    "marbles": {
+      "baseResponseLevel": 50,
+      "conditioningGainRate": 0.7,
+      "startingConditioning": 30
+    }
+  },
+  "clipEligibility": {},
+  "videoSet": null
+}
