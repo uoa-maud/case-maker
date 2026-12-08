@@ -202,7 +202,7 @@ function case09() {
   const hx = c.history.history;
   hx.reasonForAppointment = 'She says "what?" all the time, and kindy say she does not always come when called. The GP sent us after her last ear infection.';
   hx.previousHearingTest = { had: false, details: '[ASK: newborn screening] Passed her newborn hearing screen. [ASK: B4 School Check] Not done yet.' };
-  hx.hearing = { betterEar: 'unknown', decline: 'fluctuating', declineDetails: 'Seems worse when she has a cold. [ASK: TV] Sits close to the TV.' };
+  hx.hearing = { betterEar: 'same', decline: 'gradual', declineDetails: 'Comes and goes; seems worse when she has a cold. [ASK: TV] Sits close to the TV.' };
   hx.tinnitus = { present: false, location: '', details: '' };
   hx.soundSensitivity = { present: false, location: '', details: '' };
   hx.balance = { concern: 'none', details: 'Mum has not noticed any clumsiness.' };
@@ -231,7 +231,86 @@ function case09() {
   return c;
 }
 
-const CASES = [case01, case02, case05, case09];
+// ─── Case 3 – "The Storyteller" (history depth, noise) ─────────────────────
+function case03() {
+  const c = base('c1a00003-0c1d-4e2b-9a01-000000000003', 'case-ptf03', 'PTF03 The storyteller');
+  c.meta.include = { history: true, otoscopy: false, pta: true, play: false, speech: true, immittance: true, dpoae: false, abr: false };
+  c.meta.notes = [
+    'Targets: history depth (noise incl. firearms and which shoulder, last exposure, broad tinnitus question, family wording, dizziness type); following the lead and politely redirecting a talkative patient; keeping the history to about 15 minutes.',
+    'Hidden: duck shooting (right-handed, so the LEFT ear is more exposed) only if firearms/hunting/shooting is asked - "recreational noise?" gets "just the lawnmower"; tinnitus is a hiss, so "any ringing?" gets "no";',
+    'brother with hearing aids only if asked about relatives with hearing loss; light-headed on standing (GP aware, blood pressure tablets); mowed lawns this morning (possible temporary shift).',
+    'Audiogram: bilateral noise-notch SNHL, left worse at 3-6 kHz - asymmetry plausibly explained by shooting; apply current asymmetry referral criteria (NZAS/regional).',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Barry Thompson', age: '69', occupation: 'Retired diesel mechanic', pronoun: 'he/him',
+    medicalKnowledge: 'none', personality: 'chatty', chattiness: 5,
+    additionalNotes: 'Goes off on tangents (fishing trips at Lake Taupo, the grandkids, the old workshop) every two or three questions. If the student redirects him warmly ("That sounds great - can I take you back to..."), he gives short, focused answers for the next few questions, then drifts again. If the student just reads questions off a form and ignores what he says, he gets a bit put out: "I already told you that."',
+  });
+  c.history.meta = { category: ['NIHL'], difficulty: 'moderate', clinicianNotes: 'Fictional. PTF 2026 case 3. NIHL with firearm asymmetry; talkative patient.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'The wife says the TV is too loud. I reckon she mumbles.';
+  hx.previousHearingTest = { had: true, details: 'A work hearing check "years ago" at the depot; told he had "a bit of noise damage". No copy.' };
+  hx.hearing = { betterEar: 'right', decline: 'gradual', declineDetails: 'Slowly worse over about 10 years. Hardest at the pub, family dinners and with the grandkids\' voices.' };
+  hx.hearingAids = { current: false, details: 'Never tried; "not ready for those yet".' };
+  hx.tinnitus = { present: true, location: 'bothWorseLeft', details: '[ASK: any noises or sounds in the ears - not "ringing"] A hiss, "like cicadas", both ears, worse on the left, for years. Only notices it at night. If asked specifically about RINGING he says no.' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'imbalance', details: '[ASK: dizziness - what it feels like] Light-headed if he stands up quickly; no spinning. [ASK: seen anyone] GP knows; he is on blood pressure tablets.' };
+  hx.earHealth = { experiences: ['noConcerns'], details: 'No ear infections, pain or discharge.' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'High blood pressure.';
+  hx.generalHealth.medications = 'Blood pressure tablets (amlodipine).';
+  hx.noiseHistory = { type: ['occupational', 'recreational'], details: '35 years as a diesel mechanic; ear muffs "sometimes, later on". Chainsaw for firewood. [ASK: firearms, hunting or shooting] Duck shooting every season for about 40 years, right-handed, never wore ear protection. [ASK: last time around loud noise] Mowed the lawns this morning.' };
+  hx.familyHistory = { has: true, details: '[ASK: anyone in the family with hearing loss] His older brother has worn hearing aids since his 50s (also a shooter). If asked about "family history" in those words he says "No, not really."' };
+  hx.otherConcerns = 'Wants to hear the grandkids better.';
+  setAud(c, 'right',
+    { 250: 15, 500: 15, 1000: 20, 1500: 25, 2000: 30, 3000: 50, 4000: 55, 6000: 50, 8000: 45 },
+    { 500: 15, 1000: 20, 2000: 30, 4000: 55 });
+  setAud(c, 'left',
+    { 250: 15, 500: 20, 1000: 20, 1500: 30, 2000: 35, 3000: 60, 4000: 70, 6000: 65, 8000: 55 },
+    { 500: 20, 1000: 20, 2000: 35, 4000: 65 });
+  return c;
+}
+
+// ─── Case 7 – "Through Another Voice" (interpreter) ─────────────────────────
+function case07() {
+  const c = base('c1a00007-0c1d-4e2b-9a01-000000000007', 'case-ptf07', 'PTF07 Through another voice');
+  c.meta.include = { history: true, otoscopy: false, pta: true, play: false, speech: false, immittance: false, dpoae: false, abr: false };
+  c.meta.notes = [
+    'Targets: directing questions to the patient (not the interpreter), short plain-language questions, checking the translation, asking for previous results, and offering a professional interpreter for future appointments (NZ best practice).',
+    'The granddaughter sometimes answers for him ("He\'s fine, he just doesn\'t listen") unless the student addresses Mr Wong directly and asks her to translate. Jargon ("middle ear", "tinnitus", "family history") is translated badly and gets wrong answers.',
+    'Hidden: hearing test 2 years ago at a private clinic, aids recommended but too expensive (funding options); discharging right ear as a child; 25 years in a garment factory; mother "deaf when old".',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Wong Kam-Wah', age: '77', occupation: 'Retired garment factory machinist', pronoun: 'he/him',
+    medicalKnowledge: 'none', personality: 'neutral', chattiness: 2,
+    additionalNotes: 'Mr Wong speaks Cantonese only. Every answer comes through his granddaughter Jessie (20), who interprets. Write each reply as Jessie speaking, e.g. "He says it is mostly the TV..." Jessie sometimes answers for him from her own view ("He\'s fine, he just doesn\'t listen") instead of translating - she does this less once the student looks at and speaks to Mr Wong directly and asks Jessie to translate exactly. Long or multi-part questions get only partly translated. Medical words ("middle ear", "tinnitus", "family history") are translated badly, so the answer misses the point until the student rephrases in plain words.',
+  });
+  c.history.meta = { category: ['Presbycusis'], difficulty: 'advanced', clinicianNotes: 'Fictional. PTF 2026 case 7. Communication through a family interpreter.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = '(Jessie) The family thinks his hearing is bad - he has the TV very loud and misses things at yum cha.';
+  hx.previousHearingTest = { had: true, details: '[ASK: previous hearing tests] A test 2 years ago at a private clinic in the city; hearing aids were recommended but were too expensive. [ASK: results or where] Would agree to the results being requested.' };
+  hx.hearing = { betterEar: 'same', decline: 'gradual', declineDetails: 'Slowly worse over 5-10 years; both ears about the same.' };
+  hx.hearingAids = { current: false, details: 'Recommended 2 years ago but not bought because of cost.' };
+  hx.tinnitus = { present: false, location: '', details: '' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'none', details: '' };
+  hx.earHealth = { experiences: ['auralDrainage'], details: '[ASK: ears leaking or infections as a child] The right ear used to leak when he was a boy in Hong Kong. Nothing for many years.' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'Type 2 diabetes.';
+  hx.generalHealth.medications = 'Metformin.';
+  hx.noiseHistory = { type: ['occupational'], details: '[ASK: work or noisy places] 25 years in a garment factory with rows of sewing machines; no hearing protection.' };
+  hx.familyHistory = { has: true, details: '[ASK: anyone in the family with hearing loss, in plain words] His mother was "deaf when she was old".' };
+  hx.otherConcerns = 'Jessie: the family would like to know if anything can be done that is affordable.';
+  setAud(c, 'right',
+    { 250: 35, 500: 40, 1000: 45, 2000: 55, 3000: 60, 4000: 65, 6000: 70, 8000: 75 },
+    { 500: 35, 1000: 45, 2000: 55, 4000: 60 });
+  setAud(c, 'left',
+    { 250: 30, 500: 35, 1000: 45, 2000: 50, 3000: 60, 4000: 65, 6000: 70, 8000: 70 },
+    { 500: 35, 1000: 40, 2000: 50, 4000: 65 });
+  return c;
+}
+
+const CASES = [case01, case02, case03, case05, case07, case09];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',

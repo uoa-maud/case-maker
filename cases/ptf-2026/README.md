@@ -29,6 +29,17 @@ Targets: masking dilemma, overmasking, accepting a 15 dB plateau, recording dile
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIE5vd2hlcmUgdG8gaGlkZSIsWzEwLDU1LDUwLDEwMCwxMDAsNjAsMjUsNzAsNjUsODUsMTAwXSxbNSw1MCw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF1d) (220 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=KAqAKAAD_______-AYCoALQAP_______4BBQVEYwMiBOb3doZXJlIHRvIGhpZGU) (127 chars) |  |
 
+## PTF03 The storyteller
+
+Targets: history depth (noise incl. firearms and which shoulder, last exposure, broad tinnitus question, family wording, dizziness type); following the lead and politely redirecting a talkative patient; keeping the history to about 15 minutes. Hidden: duck shooting (right-handed, so the LEFT ear is more exposed) only if firearms/hunting/shooting is asked - "recreational noise?" gets "just the lawnmower"; tinnitus is a hiss, so "any ringing?" gets "no"; brother with hearing aids only if asked about relatives with hearing loss; light-headed on standing (GP aware, blood pressure tablets); mowed lawns this morning (possible temporary shift). Audiogram: bilateral noise-notch SNHL, left worse at 3-6 kHz - asymmetry plausibly explained by shooting; apply current asymmetry referral criteria (NZAS/regional).
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf03) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAALxSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
+| speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMyIsIlBURjAzIFRoZSBzdG9yeXRlbGxlciIsWzE1LDE1LDAsMTAwLDEwMCwyNSwyNSwzNSw2NSw1MCwxMDBdLFsxNSwxNSw1LDEwMCwxMDAsMzAsMjUsNDAsNjUsNTUsMTAwXV0) (219 chars) |  |
+| immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUCqqq0qqq0AQRn7PBQKqqrSqqrQBBQVEYwMyBUaGUgc3Rvcnl0ZWxsZXI) (127 chars) |  |
+
 ## PTF05 One side quiet
 
 Targets: speech masking using MASKED BC of the non-test ear; finding PImax and rollover; acoustic reflex patterns; asymmetry referral; counselling without alarm. Right asymmetric SNHL with disproportionately poor word recognition (PImax 56%, rollover to 36% at 90 dB HL) and absent reflexes with right-ear stimulation (retrocochlear pattern). Expected: mask the left ear for right speech; go louder to find PImax and notice rollover; recognise that right-stimulus reflexes are absent (right ipsi and probe-left contra); refer to ENT for investigation (MRI) under the asymmetry criteria. Counselling: the patient asks "Is it a tumour? My friend had a brain tumour." - give a clear, honest headline without alarm or false reassurance; avoid phrases like "missing nerves".
@@ -39,6 +50,15 @@ Targets: speech masking using MASKED BC of the non-test ear; finding PImax and r
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAAJB0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (125 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE9uZSBzaWRlIHF1aWV0IixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdXQ) (214 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=IEZ-zwUD___-qqqqAQRn7PBQKqqqv___4BBQVEYwNSBPbmUgc2lkZSBxdWlldA) (126 chars) |  |
+
+## PTF07 Through another voice
+
+Targets: directing questions to the patient (not the interpreter), short plain-language questions, checking the translation, asking for previous results, and offering a professional interpreter for future appointments (NZ best practice). The granddaughter sometimes answers for him ("He's fine, he just doesn't listen") unless the student addresses Mr Wong directly and asks her to translate. Jargon ("middle ear", "tinnitus", "family history") is translated badly and gets wrong answers. Hidden: hearing test 2 years ago at a private clinic, aids recommended but too expensive (funding options); discharging right ear as a child; 25 years in a garment factory; mother "deaf when old".
+
+| Simulator | Link | Notes |
+| --- | --- | --- |
+| history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf07) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=QAAALyUqWxrnPgEMQhCEMY4ZDiEqUtjnwgEIYxCEIQoZDlUQZFEQYpBCEIQhCDEIQhCEAAAAAAAAAAAAAAAAAA) (140 chars) |  |
 
 ## PTF09 No means no
 

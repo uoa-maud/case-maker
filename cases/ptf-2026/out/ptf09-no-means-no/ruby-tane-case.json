@@ -80,9 +80,9 @@
       "details": "[ASK: newborn screening] Passed her newborn hearing screen. [ASK: B4 School Check] Not done yet."
     },
     "hearing": {
-      "betterEar": "unknown",
-      "decline": "fluctuating",
-      "declineDetails": "Seems worse when she has a cold. [ASK: TV] Sits close to the TV."
+      "betterEar": "same",
+      "decline": "gradual",
+      "declineDetails": "Comes and goes; seems worse when she has a cold. [ASK: TV] Sits close to the TV."
     },
     "hearingAids": {
       "current": false,
@@ -134,5 +134,5 @@
     },
     "otherConcerns": "Speech \"a bit behind her cousin\" of the same age."
   },
-  "updatedAt": "2026-12-08T01:02:37.904Z"
+  "updatedAt": "2026-12-08T01:03:44.354Z"
 }
