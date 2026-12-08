@@ -380,7 +380,8 @@ function case06() {
   c.otoscopy.title = c.meta.title;
   c.otoscopy.description = '81-year-old with gradual hearing loss in both ears. Examine both ears and check the canal entrances before choosing transducers.';
   c.otoscopy.findings = 'Right: thin, mobile TM with a healed perforation (monomeric segment); canal clear. Left: wax obscuring part of the TM but not occluding; soft pinna, and the canal entrance closes when the tragus is pressed. Plan: inserts (collapsing left canal).';
-  c.meta.include.otoscopy = false; // otoscopy case to come
+  c.otoscopy.caseId = 'case_ptf-case-6-joan-81_gowpoc'; // made by Mike in the otoscopy admin (left: img_oqynka, right: img_hzql95)
+  c.meta.include.otoscopy = true;
   setAud(c, 'right',
     { 250: 20, 500: 25, 1000: 25, 2000: 35, 3000: 45, 4000: 50, 6000: 60, 8000: 65 },
     { 500: 25, 1000: 25, 2000: 35, 4000: 50 });

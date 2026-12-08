@@ -68,6 +68,7 @@ Theme: "Floppy ears". Targets: checking for canal collapse at otoscopy; spotting
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf06) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-case-6-joan-81_gowpoc) (82 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAALxjnOhK2OfFDIcMdCEpW1z4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUQQhDIUxzmiAAAAAAAAAAAAAAAAAA) (140 chars) |  |
 | speech | [open](https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNiIsIlBURjA2IEpvYW4gV2hpdGFrZXIiLFsyMCwyMCwwLDEwMCwxMDAsMzUsMjUsNDUsNjUsNjAsMTAwXSxbMjAsMjAsMCwxMDAsMTAwLDM1LDI1LDQ1LDY1LDYwLDEwMF0sImYiXQ) (222 chars) |  |
 | immittance | [open](https://uoa-maud.github.io/immittance-simulator/index.html#case=NNKADcPCvr7Ivr7IAYIz9looFVVVpVVVoAhQVEYwNiBKb2FuIFdoaXRha2Vy) (124 chars) |  |
