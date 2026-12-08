@@ -405,7 +405,48 @@ function case06() {
   return c;
 }
 
-const CASES = [case01, case02, case03, case04, case05, case06, case07, case09];
+// ─── Case 8 – "The Reluctant Guesser" (speech) ─────────────────────────────
+function case08() {
+  const c = base('c1a00008-0c1d-4e2b-9a01-000000000008', 'case-ptf08', 'PTF08 The reluctant guesser');
+  c.meta.notes = [
+    'Targets: speech-testing instructions (repeat the word, and GUESS at any sounds heard, with an example); alerting the patient before each list; setting list levels from the audiogram; phoneme scoring; estimating HPL; finding PImax.',
+    'Behaviour (speech simulator, Full simulation mode): a reluctant guesser - without an instruction to guess he says "don\'t know" to any word he is not sure of, and even after instructions he holds back some partial words until encouraged again. If a list starts without a warning he misses the first two words.',
+    'Without good instructions the low-level lists score near 0%, so the PI curve looks artificially steep.',
+    'Audiogram: mild-moderate sloping SNHL, right and left similar.',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Hemi Walker', age: '45', occupation: 'Forestry contractor', pronoun: 'he/him',
+    medicalKnowledge: 'none', personality: 'stoic', chattiness: 2,
+    additionalNotes: 'Quiet and careful; does not like getting things wrong in front of people. Gives short answers. If asked how he copes with conversations he says he "just nods along" rather than guess. If the student explains a test clearly and tells him it is fine to guess, he relaxes and says "Righto, I\'ll give it a go."',
+  });
+  c.history.meta = { category: ['NIHL'], difficulty: 'moderate', clinicianNotes: 'Fictional. PTF 2026 case 8. Mild-moderate sloping SNHL; reluctant guesser in speech testing.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'My partner booked it. Says I miss half of what she says.';
+  hx.previousHearingTest = { had: false, details: 'Never had a proper hearing test. [ASK: work hearing checks] Maybe one at a forestry induction years ago; can\'t remember the result.' };
+  hx.hearing = { betterEar: 'same', decline: 'gradual', declineDetails: 'Slowly worse over 5-10 years. Worst in the smoko room and on the phone in the truck. [ASK: what he does when he mishears] "Just nod along, mate."' };
+  hx.hearingAids = { current: false, details: 'Never tried.' };
+  hx.tinnitus = { present: true, location: 'both', details: '[ASK: any noises in the ears] A high whine in both ears after a day on the saw, gone by the morning.' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'none', details: 'No dizziness.' };
+  hx.earHealth = { experiences: ['noConcerns'], details: 'No ear infections, pain or discharge.' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'None.';
+  hx.generalHealth.medications = 'None.';
+  hx.noiseHistory = { type: ['occupational'], details: '25 years felling and on the chainsaw; earmuffs "most of the time, these days". [ASK: last time around loud noise] On the saw yesterday.' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = 'Wants to know if it is "just wax".';
+  setAud(c, 'right',
+    { 250: 20, 500: 25, 1000: 35, 2000: 45, 3000: 50, 4000: 55, 6000: 60, 8000: 55 },
+    { 500: 25, 1000: 35, 2000: 45, 4000: 55 });
+  setAud(c, 'left',
+    { 250: 20, 500: 25, 1000: 30, 2000: 45, 3000: 55, 4000: 60, 6000: 60, 8000: 55 },
+    { 500: 25, 1000: 30, 2000: 45, 4000: 60 });
+  // Speech: reluctant guesser, male recorded voice (from pronouns).
+  setOverride(c, 'speech', 'guessing', 'reluctant');
+  return c;
+}
+
+const CASES = [case01, case02, case03, case04, case05, case06, case07, case08, case09];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',
@@ -414,14 +455,22 @@ const index = ['# PTF 2026 teaching cases (fictional)', '',
   '`history-taking-simulator/cases/` as `ptfNN-<name>.json` and listed in `cases/index.json` (branch `master`);',
   'copy them across again after changing a history.', ''];
 
+// How students know the patient (family name first for Wong Kam Wah).
+const SHORT_NAMES = { PTF07: 'Mr Wong' };
+const practice = [];
 for (const make of CASES) {
   const c = normaliseCase(make());
-  const slug = c.meta.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  // Folder/file names keep the theme title; what students see is neutral ("PTF01 Aroha Mitchell"),
+  // because the speech and immittance simulators show the case title as the patient's name.
+  const theme = c.meta.title;
+  const slug = theme.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
+  c.meta.title = `${theme.slice(0, 5)} ${c.history.patient.name}`;
+  c.meta.notes = `Theme: "${theme.slice(6)}". ${c.meta.notes}`;
   writeFileSync(join(HERE, `${slug}.casemaker.json`), JSON.stringify(c, null, 2) + '\n');
   const built = await buildAll(c, 'deployed');
   const outDir = join(HERE, 'out', slug);
   mkdirSync(outDir, { recursive: true });
-  index.push(`## ${c.meta.title}`, '', c.meta.notes, '', '| Simulator | Link | Notes |', '| --- | --- | --- |');
+  index.push(`## ${theme} (${c.history.patient.name})`, '', c.meta.notes, '', '| Simulator | Link | Notes |', '| --- | --- | --- |');
   for (const [key, r] of Object.entries(built)) {
     if (r.url && r.url.length > 255) console.warn(`[${slug}] ${key} link is ${r.url.length} chars (limit 255)`);
     if (!c.meta.include[key]) continue;
@@ -431,6 +480,13 @@ for (const make of CASES) {
     (r.warnings || []).forEach((w) => console.warn(`[${slug}] ${w}`));
   }
   index.push('');
+  practice.push({
+    id: theme.slice(0, 5), number: Number(theme.slice(3, 5)),
+    label: `PTF case ${Number(theme.slice(3, 5))} – ${SHORT_NAMES[theme.slice(0, 5)] || c.history.patient.name.split(' ')[0]}, ${c.history.patient.age}`,
+    links: Object.fromEntries(Object.entries(built).filter(([k, r]) => c.meta.include[k] && r.url).map(([k, r]) => [k, r.url])),
+    files: Object.fromEntries(Object.entries(built).filter(([k, r]) => c.meta.include[k] && (r.files || []).length).map(([k, r]) => [k, r.files.map((f) => `out/${slug}/${f.name}`)])),
+  });
 }
 writeFileSync(join(HERE, 'README.md'), index.join('\n'));
+writeFileSync(join(HERE, 'practice-cases.json'), JSON.stringify({ label: 'PTF practice cases (fictional)', cases: practice }, null, 1) + '\n');
 console.log('Built', CASES.length, 'case(s).');

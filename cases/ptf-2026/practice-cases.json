@@ -1,0 +1,173 @@
+{
+ "label": "PTF practice cases (fictional)",
+ "cases": [
+  {
+   "id": "PTF01",
+   "number": 1,
+   "label": "PTF case 1 – Aroha, 38",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf01",
+    "otoscopy": "https://uoa-maud.github.io/otoscopy/index.html?case=case_co_1ziyqa",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCFKdBikIUpKDFKYxoZDgxjGQhClMGMQhCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMSIsIlBURjAxIEFyb2hhIE1pdGNoZWxsIixbMTAsMzUsNDAsMTAwLDEwMCw1MCwyNSw2MCw2NSw3NSwxMDBdLFs1LDUsNSwxMDAsMTAwLDE1LDI1LDI1LDY1LDQwLDEwMF0sImYiXQ",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=MhR-zwMj_______-AQIz9ngoFaVVX__2kAhQVEYwMSBBcm9oYSBNaXRjaGVsbA"
+   },
+   "files": {
+    "history": [
+     "out/ptf01-occluded-bone/aroha-mitchell-case.json"
+    ],
+    "pta": [
+     "out/ptf01-occluded-bone/ptf01-aroha-mitchell-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF02",
+   "number": 2,
+   "label": "PTF case 2 – Tevita, 61",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf02",
+    "otoscopy": "https://uoa-maud.github.io/otoscopy/index.html?case=case_ptf-02-nowhere-to-hide_kmnhs9",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRCEIUpjHOYxa1KUpSoZDgxkIQhSlMYxa1KUta4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMiIsIlBURjAyIFRldml0YSBGaWZpdGEiLFsxMCw1NSw1MCwxMDAsMTAwLDYwLDI1LDcwLDY1LDg1LDEwMF0sWzUsNTAsNTAsMTAwLDEwMCw2MCwyNSw3MCw2NSw4NSwxMDBdLCJtIl0",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=OAqAKAAD_______-AUBUAFoAH_______8AhQVEYwMiBUZXZpdGEgRmlmaXRh"
+   },
+   "files": {
+    "history": [
+     "out/ptf02-nowhere-to-hide/tevita-fifita-case.json"
+    ],
+    "pta": [
+     "out/ptf02-nowhere-to-hide/ptf02-tevita-fifita-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF03",
+   "number": 3,
+   "label": "PTF case 3 – Barry, 69",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf03",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANRSmMdC2sWEIQhCGIQoZDhTGMhLXuYEIQhCGMY4ZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwMyIsIlBURjAzIEJhcnJ5IFRob21wc29uIixbMTUsMTUsMCwxMDAsMTAwLDI1LDI1LDM1LDY1LDUwLDEwMF0sWzE1LDE1LDUsMTAwLDEwMCwzMCwyNSw0MCw2NSw1NSwxMDBdLCJtIl0",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUCqqq0qqq0AQIz9ngoFVVVpVVVoAhQVEYwMyBCYXJyeSBUaG9tcHNvbg"
+   },
+   "files": {
+    "history": [
+     "out/ptf03-the-storyteller/barry-thompson-case.json"
+    ],
+    "pta": [
+     "out/ptf03-the-storyteller/ptf03-barry-thompson-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF04",
+   "number": 4,
+   "label": "PTF case 4 – Sandra, 52",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf04",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKhCEIUp0qTFDIcIQpSlQpSooZDlUQZFEQYpBCEIQhCDEIQhCFCo2UUUUQAAAAAAAAAAAAAAAAAA"
+   },
+   "files": {
+    "history": [
+     "out/ptf04-click-happy/sandra-kelly-case.json"
+    ],
+    "pta": [
+     "out/ptf04-click-happy/ptf04-sandra-kelly-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF05",
+   "number": 5,
+   "label": "PTF case 5 – Mei, 54",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf05",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKh0JSpbGudFDIcIQhClKYx4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNSIsIlBURjA1IE1laSBDaGVuIixbMjUsMjUsMCw1NiwzNiw1MCwxNiw2MCw0MCw3NSw1Nl0sWzEwLDEwLDAsMTAwLDEwMCwxNSwyNSwyNSw2NSw0MCwxMDBdLCJmIl0",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUD___-qqqqAQIz9ngoFVVVX___8AhQVEYwNSBNZWkgQ2hlbg"
+   },
+   "files": {
+    "history": [
+     "out/ptf05-one-side-quiet/mei-chen-case.json"
+    ],
+    "pta": [
+     "out/ptf05-one-side-quiet/ptf05-mei-chen-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF06",
+   "number": 6,
+   "label": "PTF case 6 – Joan, 81",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf06",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAALxjnOhK2OfFDIcMdCEpW1z4oZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUQQhDIUxzmiAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwNiIsIlBURjA2IEpvYW4gV2hpdGFrZXIiLFsyMCwyMCwwLDEwMCwxMDAsMzUsMjUsNDUsNjUsNjAsMTAwXSxbMjAsMjAsMCwxMDAsMTAwLDM1LDI1LDQ1LDY1LDYwLDEwMF0sImYiXQ",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=NNKADcPCvr7Ivr7IAYIz9looFVVVpVVVoAhQVEYwNiBKb2FuIFdoaXRha2Vy"
+   },
+   "files": {
+    "history": [
+     "out/ptf06-floppy-ears/joan-whitaker-case.json"
+    ],
+    "pta": [
+     "out/ptf06-floppy-ears/ptf06-joan-whitaker-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF07",
+   "number": 7,
+   "label": "PTF case 7 – Mr Wong, 77",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf07",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANSUqWxrnPgEMQhCEMY4ZDiEqUtjnwgEIYxCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA"
+   },
+   "files": {
+    "history": [
+     "out/ptf07-through-another-voice/wong-kam-wah-case.json"
+    ],
+    "pta": [
+     "out/ptf07-through-another-voice/ptf07-wong-kam-wah-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF08",
+   "number": 8,
+   "label": "PTF case 8 – Hemi, 45",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf08",
+    "pta": "https://uoa-maud.github.io/pta-simulator/index.html#c=YAAAKhjoSpbGubFDIcMdCFLa5zYoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA",
+    "speech": "https://uoa-maud.github.io/speech-testing-simulator/index.html?case=WyJjbS1jMWEwMDAwOCIsIlBURjA4IEhlbWkgV2Fsa2VyIixbMjAsMjAsMCwxMDAsMTAwLDQwLDI1LDUwLDY1LDY1LDEwMF0sWzIwLDIwLDAsMTAwLDEwMCw0MCwyNSw1MCw2NSw2NSwxMDBdLCJtciJd",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=MEZ-zwUCqqq0qqq0AQIz9ngoFVVVpVVVoAhQVEYwOCBIZW1pIFdhbGtlcg"
+   },
+   "files": {
+    "history": [
+     "out/ptf08-the-reluctant-guesser/hemi-walker-case.json"
+    ],
+    "pta": [
+     "out/ptf08-the-reluctant-guesser/ptf08-hemi-walker-pta.json"
+    ]
+   }
+  },
+  {
+   "id": "PTF09",
+   "number": 9,
+   "label": "PTF case 9 – Ruby, 4",
+   "links": {
+    "history": "https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf09",
+    "play": "https://uoa-maud.github.io/play-simulator/index.html#case=~EAAWkEoDJaPGSgeMkY8AIcZyFIYhxnIYhw9QVEYwOSBSdWJ5IFRhbmU0LXllYXItb2xkLCBzaHkgd2l0aCBuZXcgYWR1bHRzLCBzYXlzICJubyIgdG8gcXVlc3Rpb25zLiBUaHJlZSBlYXIgaW5mZWN0aW9ucyB0aGlzIHdpbnRlci4",
+    "immittance": "https://uoa-maud.github.io/immittance-simulator/index.html#case=OAqACMAD_______-AUBUAEYAH_______8AhQVEYwOSBSdWJ5IFRhbmU"
+   },
+   "files": {
+    "history": [
+     "out/ptf09-no-means-no/ruby-tane-case.json"
+    ],
+    "play": [
+     "out/ptf09-no-means-no/ptf09-ruby-tane-play.json"
+    ]
+   }
+  }
+ ]
+}
