@@ -110,7 +110,7 @@ function case02() {
   hx.otherConcerns = 'Would like to hear the TV and grandchildren better.';
   c.otoscopy.title = c.meta.title;
   c.otoscopy.description = 'Adult with long-standing bilateral hearing loss and an intermittently discharging right ear.';
-  c.otoscopy.findings = 'Right: TM perforation; no active discharge today. Left: intact, dull, retracted TM with amber middle-ear fluid (OME).';
+  c.otoscopy.findings = 'Right: TM perforation; no active discharge today. Left: intact, dull, retracted TM.';
   c.otoscopy.caseId = 'case_ptf-02-nowhere-to-hide_kmnhs9'; // left img_icgzz0 (CHL/OME), right img_mp99af (perforation)
   c.meta.include.otoscopy = true;
   setAud(c, 'right',
