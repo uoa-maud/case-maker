@@ -308,6 +308,10 @@ function case07() {
   setAud(c, 'left',
     { 250: 30, 500: 35, 1000: 45, 2000: 50, 3000: 60, 4000: 65, 6000: 70, 8000: 70 },
     { 500: 35, 1000: 40, 2000: 50, 4000: 65 });
+  c.otoscopy.title = c.meta.title;
+  c.otoscopy.findings = 'Right: old scarring from childhood discharge (white chalky plaques), intact eardrum. Left: normal.';
+  c.otoscopy.caseId = 'case_case-7-mr-wong-77_dk5hiu'; // made by Mike in the otoscopy admin (left: img_n50y4x, right: img_5seepc)
+  c.meta.include.otoscopy = true;
   return c;
 }
 

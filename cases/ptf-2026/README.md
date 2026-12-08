@@ -80,6 +80,7 @@ Theme: "Through another voice". Targets: directing questions to the patient (not
 | Simulator | Link | Notes |
 | --- | --- | --- |
 | history | [open](https://uoa-maud.github.io/history-taking-simulator/student.html?case=case-ptf07) (80 chars) | The link only works after students import the .json on the student page, or once it is added to cases/ and cases/index.json in the repo. |
+| otoscopy | [open](https://uoa-maud.github.io/otoscopy/index.html?case=case_case-7-mr-wong-77_dk5hiu) (81 chars) | A new otoscopy case can take about a minute to go live while GitHub Pages rebuilds. |
 | pta | [open](https://uoa-maud.github.io/pta-simulator/index.html#c=YAAANSUqWxrnPgEMQhCEMY4ZDiEqUtjnwgEIYxCEIQoZDlUQZFEQYpBCEIQhCDEIQhCFAAAEUUUQAAAAAAAAAAAAAAAAAA) (148 chars) |  |
 
 ## PTF08 The reluctant guesser (Hemi Walker)
