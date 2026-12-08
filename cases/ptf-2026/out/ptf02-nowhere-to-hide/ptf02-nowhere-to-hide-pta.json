@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "createdAt": "2026-12-08T01:03:44.331Z",
+  "createdAt": "2026-12-08T01:08:00.973Z",
   "patientInfo": {
     "name": "PTF02 Nowhere to hide",
     "id": "case-ptf02",
@@ -188,7 +188,8 @@
     "responseLatency": {
       "minMs": 400,
       "maxMs": 600
-    }
+    },
+    "reliability": null
   },
   "storedPoints": [],
   "durationSeconds": 0,

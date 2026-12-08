@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "createdAt": "2026-12-08T01:03:44.343Z",
+  "createdAt": "2026-12-08T01:08:00.986Z",
   "patientInfo": {
     "name": "PTF05 One side quiet",
     "id": "case-ptf05",
@@ -188,7 +188,8 @@
     "responseLatency": {
       "minMs": 400,
       "maxMs": 600
-    }
+    },
+    "reliability": null
   },
   "storedPoints": [],
   "durationSeconds": 0,

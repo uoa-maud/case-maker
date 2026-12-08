@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "createdAt": "2026-12-08T01:03:44.293Z",
+  "createdAt": "2026-12-08T01:08:00.943Z",
   "patientInfo": {
     "name": "PTF01 Occluded bone",
     "id": "case-ptf01",
@@ -188,7 +188,8 @@
     "responseLatency": {
       "minMs": 400,
       "maxMs": 600
-    }
+    },
+    "reliability": null
   },
   "storedPoints": [],
   "durationSeconds": 0,

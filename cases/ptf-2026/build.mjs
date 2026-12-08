@@ -310,7 +310,43 @@ function case07() {
   return c;
 }
 
-const CASES = [case01, case02, case03, case05, case07, case09];
+// ─── Case 4 – "Click-Happy" (unreliable responder) ────────────────────────
+function case04() {
+  const c = base('c1a00004-0c1d-4e2b-9a01-000000000004', 'case-ptf04', 'PTF04 Click-happy');
+  c.meta.include = { history: true, otoscopy: false, pta: true, play: false, speech: false, immittance: false, dpoae: false, abr: false };
+  c.meta.notes = [
+    'Targets: irregular tone timing; short presentations; counting responses to threshold; pausing after raising the masker; re-instructing when false responses climb.',
+    'Simulator: unreliable responder (5% false responses at baseline, +35% when the last tones came at a steady interval, +50% within 1.5 s of raising the masker,',
+    'and she sometimes presses as the masker goes up). The Re-instruct button halves this for 20 presentations. Presses with no tone show in the presentation log.',
+    'Mild high-frequency SNHL; tinnitus around 4 kHz. Debrief: what told you she was guessing, and what did you change?',
+  ].join(' ');
+  Object.assign(c.history.patient, {
+    name: 'Sandra Kelly', age: '52', occupation: 'Retail manager', pronoun: 'she/her',
+    medicalKnowledge: 'basic', personality: 'anxious', chattiness: 4,
+    additionalNotes: 'First hearing test and nervous about "failing" it. Asks whether she is doing it right.',
+  });
+  c.history.meta = { category: ['Tinnitus-predominant'], difficulty: 'moderate', clinicianNotes: 'Fictional. PTF 2026 case 4. Unreliable responder.' };
+  const hx = c.history.history;
+  hx.reasonForAppointment = 'I have a high-pitched whistle in my ears and I am worried my hearing is going.';
+  hx.previousHearingTest = { had: false, details: 'Never had a hearing test.' };
+  hx.hearing = { betterEar: 'same', decline: 'gradual', declineDetails: 'Not sure; sometimes misses quiet speech.' };
+  hx.tinnitus = { present: true, location: 'both', details: 'A high-pitched whistle in both ears for about a year, worse at night. [ASK: how much it bothers you] Makes it hard to get to sleep.' };
+  hx.soundSensitivity = { present: false, location: '', details: '' };
+  hx.balance = { concern: 'none', details: '' };
+  hx.earHealth = { experiences: ['noConcerns'], details: '' };
+  hx.ent = { seen: false, history: [], details: '' };
+  hx.generalHealth.majorIllnesses = 'None.';
+  hx.generalHealth.medications = 'None.';
+  hx.noiseHistory = { type: ['recreational'], details: 'Concerts in her 20s; no noisy work.' };
+  hx.familyHistory = { has: false, details: '' };
+  hx.otherConcerns = 'Worried that she will not "pass" the test.';
+  setAud(c, 'right', { 250: 10, 500: 10, 1000: 10, 2000: 15, 3000: 25, 4000: 35, 6000: 40, 8000: 35 }, { 500: 10, 1000: 10, 2000: 15, 4000: 35 });
+  setAud(c, 'left', { 250: 10, 500: 10, 1000: 15, 2000: 15, 3000: 30, 4000: 40, 6000: 40, 8000: 40 }, { 500: 10, 1000: 15, 2000: 15, 4000: 40 });
+  setOverride(c, 'pta', 'patient.reliability', { falseResponse: 0.05, rhythmic: 0.35, afterMaskerChange: 0.5 });
+  return c;
+}
+
+const CASES = [case01, case02, case03, case04, case05, case07, case09];
 
 const index = ['# PTF 2026 teaching cases (fictional)', '',
   'Built by `node cases/ptf-2026/build.mjs` from the specifications in the MAud Clinical Checklist project',

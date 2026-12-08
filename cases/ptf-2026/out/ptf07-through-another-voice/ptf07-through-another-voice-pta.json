@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "createdAt": "2026-12-08T01:03:44.349Z",
+  "createdAt": "2026-12-08T01:08:00.990Z",
   "patientInfo": {
     "name": "PTF07 Through another voice",
     "id": "case-ptf07",
@@ -188,7 +188,8 @@
     "responseLatency": {
       "minMs": 400,
       "maxMs": 600
-    }
+    },
+    "reliability": null
   },
   "storedPoints": [],
   "durationSeconds": 0,

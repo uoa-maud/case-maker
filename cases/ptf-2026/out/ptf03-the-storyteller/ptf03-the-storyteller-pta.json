@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "createdAt": "2026-12-08T01:03:44.337Z",
+  "createdAt": "2026-12-08T01:08:00.978Z",
   "patientInfo": {
     "name": "PTF03 The storyteller",
     "id": "case-ptf03",
@@ -188,7 +188,8 @@
     "responseLatency": {
       "minMs": 400,
       "maxMs": 600
-    }
+    },
+    "reliability": null
   },
   "storedPoints": [],
   "durationSeconds": 0,

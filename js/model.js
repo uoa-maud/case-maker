@@ -197,6 +197,7 @@ export function derivePta(c) {
   patient.occlusion = { headphone: standardOcclusionRow('headphone'), insertphone: standardOcclusionRow('insertphone') };
   // Typical 400–600 ms; widen it for a slow or inconsistent responder.
   patient.responseLatency = { minMs: 400, maxMs: 600 };
+  patient.reliability = null; // unreliable responder: set via override 'patient.reliability'
   return {
     schemaVersion: 2,
     createdAt: new Date().toISOString(),
